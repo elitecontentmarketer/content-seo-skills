@@ -112,7 +112,8 @@ def read_rows(path_or_text: str, need: tuple = (), dimensions=None) -> list:
         rows = _from_csv(text)
     if not rows:
         raise GscError("The Search Console file has no data rows.")
-    missing = [c for c in need if c not in rows[0]]
+    present = set().union(*(r.keys() for r in rows))
+    missing = [c for c in need if c not in present]
     if missing:
         raise GscError("The Search Console file is missing column(s): " + ", ".join(missing)
                        + ". Export with those dimensions, or use the query+page export.")
@@ -177,6 +178,8 @@ def _from_json(text: str, dimensions=None) -> list:
         keys = item.get("keys")
         if keys is None and "key" in item:
             keys = [item["key"]]
+        if keys is not None and (not isinstance(keys, list) or not all(isinstance(k, str) for k in keys)):
+            raise GscError("A Search Console row has 'keys' that are not a list of text values.")
         if isinstance(keys, list):
             if dimensions and len(keys) != len(dimensions):
                 raise GscError(f"A Search Console row has {len(keys)} keys but {len(dimensions)} dimensions were named.")

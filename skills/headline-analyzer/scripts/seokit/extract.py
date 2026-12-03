@@ -26,9 +26,9 @@ HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 
 
 def _is_boiler(tag: str, a: dict, inside_article: bool = False) -> bool:
+    """Explicit roles/classes always count; the tag-name rule for header/footer is applied by the
+    caller, which exempts headers inside an article, section or main."""
     if tag in ("html", "body", "main", "article"):
-        return False
-    if inside_article and tag in ("header", "footer"):
         return False
     if a.get("role", "").lower() in BOILER_ROLES:
         return True
@@ -142,6 +142,8 @@ class _Parser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
         if tag in VOID:
+            if tag == "hr":
+                self._implied_ends(tag)
             self._void(tag, a)
             return
         self._implied_ends(tag)
@@ -157,8 +159,6 @@ class _Parser(HTMLParser):
         self.stack.append((tag, flags))
         if tag == "html" and a.get("lang"):
             self.page.lang = a["lang"]
-        if tag == "base" and a.get("href"):
-            self.base = urllib.parse.urljoin(self.base, a["href"])
         if tag == "title" and not self.page.title:
             self.in_title = True
         if tag == "script" and "ld+json" in a.get("type", "").lower():
@@ -175,6 +175,11 @@ class _Parser(HTMLParser):
             self.link = {"href": self._abs(a.get("href", "")), "rel": a.get("rel", ""), "text": [], "alt": []}
 
     def _void(self, tag, a):
+        if tag == "base" and a.get("href"):
+            try:
+                self.base = urllib.parse.urljoin(self.base, a["href"])
+            except ValueError:
+                pass
         if tag == "meta":
             name = (a.get("name") or a.get("property") or "").lower()
             content = a.get("content", "")
@@ -209,7 +214,7 @@ class _Parser(HTMLParser):
 
     def _implied_ends(self, tag):
         open_tags = [t for t, _ in self.stack]
-        if "head" in open_tags and tag in BODY_START:       # <head> never closed
+        if "head" in open_tags and tag in BODY_START and "template" not in open_tags:   # <head> never closed
             self._close_to("head")
             open_tags = [t for t, _ in self.stack]
         if tag in CLOSES_P and "p" in open_tags:

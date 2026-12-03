@@ -247,7 +247,10 @@ class Fetcher:
             r = self._raw(current)
             if r.status in (301, 302, 303, 307, 308) and "location" in r.headers:
                 try:
-                    nxt = normalize_url(urllib.parse.urljoin(current, r.headers["location"]))
+                    joined = urllib.parse.urljoin(current, r.headers["location"].strip())
+                    if urllib.parse.urlsplit(joined).scheme.lower() not in ("http", "https"):
+                        raise FetchError("not http")
+                    nxt = normalize_url(joined)
                 except (FetchError, ValueError):
                     raise FetchError(f"{current} redirects to an address that is not a web page.") from None
                 chain.append((current, r.status))

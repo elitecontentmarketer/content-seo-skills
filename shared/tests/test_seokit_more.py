@@ -183,3 +183,25 @@ class RedirectSafety(unittest.TestCase):
                 Fetcher(delay=0).get(f"http://127.0.0.1:{srv.server_address[1]}/x", check_robots=False)
         finally:
             srv.shutdown(); srv.server_close()
+
+
+class CodexRound2(unittest.TestCase):
+    def test_round2(self):
+        p = parse_html('<base href="https://cdn.test/docs/"><a href="page">Link</a>', "https://e.test/")
+        self.assertEqual(p.links[0].href, "https://cdn.test/docs/page")
+        self.assertEqual(parse_html('<head><template><div>Hidden template content</div></template></head><body><p>Body</p></body>', "https://e.test/").text, "Body")
+        self.assertEqual(parse_html('<p hidden>Hidden<hr>Visible body words', "https://e.test/").text, "Visible body words")
+        self.assertEqual(parse_html('<main><header role="navigation"><p>Menu links here</p></header><p>Body</p></main>', "https://e.test/").text, "Body")
+        with self.assertRaises(GscError):
+            read_rows('[{"keys":[["cats"]],"clicks":1}]', dimensions=["query"], need=("query",))
+        rows = read_rows('[{"clicks":2},{"query":"a","clicks":1}]', need=("query",))
+        self.assertEqual([r["query"] for r in rows], ["a"])
+
+    def test_mailto_redirect(self):
+        from unittest.mock import patch
+        from seokit.fetch import Response
+        f = Fetcher(delay=0)
+        resp = lambda u: Response(u, u, 302, {"location": "mailto:alice@example.test"}) if u == "https://e.test/" else Response(u, u, 200)
+        with patch.object(f, "_raw", side_effect=resp):
+            with self.assertRaises(FetchError):
+                f.get("https://e.test/", check_robots=False)
