@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.key
+*credentials*.json
+*token*.json
+client_secret*.json
+__pycache__/
+*.pyc
+.DS_Store
+out/
+reports/
+.venv/

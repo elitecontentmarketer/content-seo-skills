@@ -1,0 +1,21 @@
+{
+  "name": "content-seo-skills",
+  "version": "0.1.0",
+  "description": "SEO and content skills that run on Search Console, PageSpeed and your own pages, check a whole site at once, and explain results in plain language.",
+  "author": {
+    "name": "Elite Content Marketer",
+    "url": "https://www.elitecontentmarketer.com/"
+  },
+  "homepage": "https://www.elitecontentmarketer.com/tools/",
+  "repository": "https://github.com/elitecontentmarketer/content-seo-skills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "content-marketing",
+    "search-console",
+    "geo",
+    "ai-overviews",
+    "skills"
+  ],
+  "skills": "./skills"
+}

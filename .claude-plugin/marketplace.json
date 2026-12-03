@@ -1,0 +1,14 @@
+{
+  "name": "content-seo-skills",
+  "owner": {
+    "name": "Elite Content Marketer",
+    "url": "https://www.elitecontentmarketer.com/"
+  },
+  "plugins": [
+    {
+      "name": "content-seo-skills",
+      "source": "./",
+      "description": "SEO and content skills on data you already have, built for site-wide runs and plain-language output."
+    }
+  ]
+}
