@@ -114,6 +114,15 @@ class TextTests(unittest.TestCase):
         self.assertTrue(text.contains_phrase("Guía de SEO para café", "café"))
 
 
+
+class LinkInParagraph(unittest.TestCase):
+    def test_link_in_p_vs_card(self):
+        from seokit import parse_html
+        html = ('<main><p>Read our <a href="/a/">guide to SPF</a> first.</p>'
+                '<div class="card"><h3><a href="/b/">Card title</a></h3></div><ul><li><a href="/c/">Item</a></li></ul></main>')
+        links = {l.href.rsplit("/", 2)[-2]: l.in_paragraph for l in parse_html(html, "https://e.com/").links}
+        self.assertEqual(links, {"a": True, "b": False, "c": False})
+
 if __name__ == "__main__":
     unittest.main()
 

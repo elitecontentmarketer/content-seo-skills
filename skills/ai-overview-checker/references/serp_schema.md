@@ -64,6 +64,14 @@ when a hidden reference's site name or breadcrumb host matches the user's site),
 Organic results behind a redirect link have `url: null` and a `host`, so `user_rank` can stay empty
 even when the site ranks.
 
+**Resolving them.** Google limits these links per results page; DataForSEO's Live and High Priority
+tasks resolve about half (Standard Priority resolves all but is slower). Their
+`POST /v3/appendix/goto_url_converter` takes `[{"goto_urls": [...]}]`, up to 100 links, and returns
+`tasks[0].result` as `[{goto, url}]` (the `url` may carry a `#:~:text=` fragment, which is dropped).
+In a test on 3 live queries it resolved all 85 hidden links for $0.001 and cut "could not tell"
+from 3 queries to 0. `aio_goto.py` builds the requests; `aio_ingest.py --goto` swaps every resolved
+link in before reading the response, so organic ranks come back too.
+
 ## observations.json (written by aio_ingest.py)
 
 ```json

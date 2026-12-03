@@ -47,6 +47,7 @@ class Link:
     anchor: str         # visible text, or img alt when the link wraps an image
     rel: str = ""
     in_boilerplate: bool = False   # inside nav/header/footer/aside
+    in_paragraph: bool = False     # inside a <p>, i.e. part of running text, not a card or list
 
 
 @dataclass
@@ -172,7 +173,8 @@ class _Parser(HTMLParser):
         if tag in BLOCKS and self.block is None and not self.skip:
             self.block, self.block_depth = [], len(self.stack)
         if tag == "a":
-            self.link = {"href": self._abs(a.get("href", "")), "rel": a.get("rel", ""), "text": [], "alt": []}
+            self.link = {"href": self._abs(a.get("href", "")), "rel": a.get("rel", ""), "text": [], "alt": [],
+                         "in_p": any(t == "p" for t, _ in self.stack)}
 
     def _void(self, tag, a):
         if tag == "base" and a.get("href"):
@@ -310,7 +312,8 @@ class _Parser(HTMLParser):
         if tag == "a" and self.link is not None:
             if self.link["href"]:
                 anchor = _clean("".join(self.link["text"])) or _clean(" ".join(self.link["alt"]))
-                self.page.links.append(Link(self.link["href"], anchor, self.link["rel"], self.boiler > 0))
+                self.page.links.append(Link(self.link["href"], anchor, self.link["rel"], self.boiler > 0,
+                                            self.link["in_p"]))
             self.link = None
 
     def _text(self, data):

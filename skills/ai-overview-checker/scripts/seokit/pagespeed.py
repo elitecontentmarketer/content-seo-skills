@@ -1,5 +1,5 @@
-"""PageSpeed Insights v5. Works without a key at low volume; put PAGESPEED_API_KEY in a local,
-git-ignored .env for bulk runs (a Google Cloud key only raises the quota)."""
+"""PageSpeed Insights v5. Needs a key in practice: calls without one share one daily quota with every
+other keyless caller, which is usually used up. Put PAGESPEED_API_KEY in a local, git-ignored .env."""
 from __future__ import annotations
 
 import json
@@ -36,8 +36,10 @@ def run(url: str, strategy: str = "mobile", categories=("performance", "seo"), k
                 time.sleep(10 * (attempt + 1))
                 continue
             if e.code == 429:
-                raise PageSpeedError("PageSpeed's no-key quota is used up. Wait a minute, or put a PAGESPEED_API_KEY "
-                                     "in your local .env to raise the limit.") from None
+                if key:
+                    raise PageSpeedError("Your PageSpeed key has reached its quota. Try again later.") from None
+                raise PageSpeedError("PageSpeed's shared quota for calls without a key is used up for today. "
+                                     "Put your own PAGESPEED_API_KEY in your local .env.") from None
             raise PageSpeedError(f"PageSpeed returned HTTP {e.code} for {url}") from None
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt < retries:

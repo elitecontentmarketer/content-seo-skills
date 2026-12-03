@@ -1,0 +1,7 @@
+{"version": "0.1.20251117", "status_code": 20000, "status_message": "Ok.", "cost": 0.001, "tasks_count": 1, "tasks_error": 0,
+ "tasks": [{"id": "test", "status_code": 20000, "status_message": "Ok.", "cost": 0.001, "result_count": 3,
+   "result": [
+     {"goto": "https://google.com/goto?url=CAESabc2", "url": "https://example.com/blog/content-brief/#:~:text=A%20brief"},
+     {"goto": "https://www.google.com/goto?url=CAESabc8", "url": "https://other.com/guide/"},
+     {"goto": "https://google.com/goto?url=CAESzzz", "url": "https://google.com/goto?url=CAESzzz"}
+   ]}]}

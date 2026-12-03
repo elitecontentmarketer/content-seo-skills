@@ -82,6 +82,7 @@ def page_record(page, html: str, depth, status, truncated: bool = False) -> dict
         in_menu = flags.pop(0) if flags else False
         out_links.append({
             "href": l.href, "anchor": l.anchor, "body": not (l.in_boilerplate or in_menu), "rel": l.rel,
+            "in_paragraph": l.in_paragraph,
             "image_no_alt": (not l.anchor) and C.url_key(l.href) in img_no_alt,
         })
     # Menu items built from <li> tags land in the paragraphs too; drop the ones that are only a menu

@@ -61,14 +61,56 @@ def _is_goto(url: str) -> bool:
     return p.netloc.lower() in ("google.com", "www.google.com") and p.path in ("/goto", "/url")
 
 
+def goto_key(url: str) -> str:
+    """The encoded target of a Google redirect link ('' when url is not one), so the www and bare
+    forms of the same link match."""
+    if not isinstance(url, str) or not _is_goto(url):
+        return ""
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    return (q.get("url") or q.get("q") or [""])[0]
+
+
+def load_goto(path: str) -> dict:
+    """Saved goto_url_converter responses (a folder or one file) -> {encoded target: real URL}.
+    A plain {goto link: real URL} JSON object also works."""
+    out: dict = {}
+    for resp in load_raw(path):
+        if not isinstance(resp, dict):
+            continue
+        rows = []
+        for t in resp.get("tasks") or []:
+            if isinstance(t, dict) and t.get("status_code") == 20000:
+                rows += [r for r in (t.get("result") or []) if isinstance(r, dict)]
+        if not resp.get("tasks"):
+            rows += [{"goto": k, "url": v} for k, v in resp.items() if isinstance(v, str)]
+        for r in rows:
+            key, real = goto_key(r.get("goto")), r.get("url")
+            if key and isinstance(real, str) and real.startswith(("http://", "https://")) and not _is_goto(real):
+                out[key] = real.split("#:~:text=")[0]
+    return out
+
+
+def _apply_goto(obj, goto: dict):
+    """Replace every resolvable goto link under a "url" key with the real page (in a copy)."""
+    if isinstance(obj, dict):
+        return {k: (goto.get(goto_key(v), v) if k == "url" and isinstance(v, str) else _apply_goto(v, goto))
+                for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_apply_goto(v, goto) for v in obj]
+    return obj
+
+
 def _breadcrumb_host(crumb: str) -> str:
     """'https://www.example.com › blog › post' -> 'example.com'; '' when it is not a URL."""
     first = (crumb or "").split("\u203a")[0].strip()
     return host_of(first) if first.startswith(("http://", "https://")) else ""
 
 
-def parse_dataforseo(resp: dict) -> dict:
-    """Return a provider-neutral record: keyword, status, reason, conditions, cited, organic."""
+def parse_dataforseo(resp: dict, goto: dict | None = None) -> dict:
+    """Return a provider-neutral record: keyword, status, reason, conditions, cited, organic.
+    goto maps hidden redirect links to real pages (from load_goto)."""
+    if goto:
+        resp = _apply_goto(resp, goto)
     out = {"keyword": None, "status": "unknown", "reason": "", "conditions": {}, "cited": [], "organic": [],
            "hidden": []}
     tasks = resp.get("tasks") if isinstance(resp, dict) else None
@@ -336,6 +378,7 @@ def main() -> int:
     ap.add_argument("--pages", required=True, help="CSV of the user's pages (one column, or a GSC export with page)")
     ap.add_argument("--site", help="the user's domain, e.g. example.com (default: from the pages)")
     ap.add_argument("--now", help="today's date YYYY-MM-DD (for tests)")
+    ap.add_argument("--goto", help="saved goto_url_converter responses (folder or file), DataForSEO only")
     ap.add_argument("--out", help="observations JSON (default stdout)")
     a = ap.parse_args()
     now = _date(a.now) if a.now else dt.date.today()
@@ -350,7 +393,11 @@ def main() -> int:
     pages = load_pages(a.pages)
     user_pages = {normalise_url(u): u for u in pages}
     site = a.site or host_of(pages[0])
-    parse = parse_dataforseo if a.provider == "dataforseo" else parse_serpapi
+    goto = load_goto(a.goto) if a.goto else {}
+    if a.provider == "dataforseo":
+        parse = lambda r: parse_dataforseo(r, goto)  # noqa: E731
+    else:
+        parse = parse_serpapi
     obs = []
     for resp in load_raw(a.raw):
         if not isinstance(resp, dict):

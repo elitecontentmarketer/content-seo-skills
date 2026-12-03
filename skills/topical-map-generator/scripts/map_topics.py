@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import re
 import sys
 import urllib.parse
 from collections import Counter, defaultdict
@@ -214,11 +215,57 @@ def apply_hierarchy(rows: list, hierarchy: dict, cluster_ids: set) -> dict:
             "hub_missing": hub_missing, "notes": notes}
 
 
+# Words that say what kind of page it is, not what it is about. Grouping topics by them put an
+# unrelated review page in charge of "transcription software", "webinar software" and "book
+# editing software" in a field test.
+GENERIC = C.content_stems("software tool tools app apps best free online top review reviews pricing price "
+                          "cost alternative alternatives vs versus guide tips examples template templates "
+                          "generator checker statistics stats ideas platform service services company "
+                          "companies tutorial list program programs website websites site sites")
+
+
+def _topic_stems(text: str) -> set:
+    return C.content_stems(text) - GENERIC
+
+
+def _page_topic(p: dict) -> str:
+    """What the page says it is about: its H1, else its title without the " | Site name" part."""
+    return p.get("h1") or re.split(r"\s[|\u2013\u2014-]\s", p.get("title", ""))[0]
+
+
+def _hub_targets(p: dict, cluster_pages: set, lead_of: dict, common: set = frozenset()) -> set:
+    """Cluster pages this page links to as a hub would: from inside a sentence (not a card list,
+    a related-posts block or a blog index), or about a topic the page itself names."""
+    own = _topic_stems(_page_topic(p)) - common
+    paras = [re.sub(r"\s+", " ", t) for t in p.get("paragraphs") or []]
+    out = set()
+    for l in p["out_links"]:
+        if not l["body"]:
+            continue
+        k = C.url_key(l["href"])
+        if k not in cluster_pages:
+            continue
+        if "in_paragraph" in l:   # crawled by this version: the parser saw whether it sat in a <p>
+            in_sentence = bool(l["in_paragraph"])
+        else:                     # older site.json: the anchor must sit inside a longer paragraph
+            anchor = re.sub(r"\s+", " ", l.get("anchor") or "").strip()
+            in_sentence = bool(anchor) and any(anchor in t and len(t) >= len(anchor) + 10 for t in paras)
+        if in_sentence or (own & _topic_stems(lead_of.get(k, ""))):
+            out.add(k)
+    return out
+
+
 def suggest_hierarchy(rows: list, site: SiteIndex) -> dict:
     """Draft parents. A page in a sub-folder groups by folder; otherwise by the page that links to
-    the most cluster pages and is itself well linked; otherwise by the most shared lead word."""
+    the most cluster pages from its text and is itself well linked; otherwise by the most shared
+    topic word (never a word like "software" or "best")."""
     page_of = {r["cluster_id"]: r["page"] for r in rows}
     cluster_pages = {C.url_key(u) for u in page_of.values() if u}
+    lead_of = {C.url_key(r["page"]): r["lead"] for r in rows if r["page"]}
+    df = Counter(s for r in rows for s in _topic_stems(r["lead"]))
+    # A word in a large share of all topics (say "ai" on an AI site) groups nothing useful.
+    too_common = max(3, len(rows) // 10)
+    common = {w for w, n in df.items() if n > too_common}
     start = C.url_key(site.start)
     score = {}
     reach = {}
@@ -226,12 +273,11 @@ def suggest_hierarchy(rows: list, site: SiteIndex) -> dict:
         k = C.url_key(p["url"])
         if k == start or not p.get("indexable", True):
             continue
-        targets = (site_body_targets(p) & cluster_pages) - {k}
+        targets = _hub_targets(p, cluster_pages, lead_of, common) - {k}
         if len(targets) >= 2:
             body_in = len({i["from"] for i in p["inlinks"] if i["body"]})
             score[p["url"]] = len(targets) * (1 + body_in)
             reach[p["url"]] = targets
-    df = Counter(s for r in rows for s in C.content_stems(r["lead"]))
     groups: dict = defaultdict(list)
     for r in rows:
         u = r["page"]
@@ -250,13 +296,17 @@ def suggest_hierarchy(rows: list, site: SiteIndex) -> dict:
                 elif linkers:
                     key = ("hub", linkers[0][1])
         if key is None:
-            words = sorted(C.content_stems(r["lead"]), key=lambda s: (-df[s], s))
+            words = sorted((w for w in _topic_stems(r["lead"]) if df[w] <= too_common), key=lambda s: (-df[s], s))
             hub = None
             if words:
                 best = None
+                # The hub's own headline must be mostly about this group's words, so a review of
+                # one product or an About page never heads a group that shares one word with it.
+                vocab = {w for q in rows if words[0] in _topic_stems(q["lead"]) for w in _topic_stems(q["lead"])}
                 for p in site.pages:
-                    if p.get("indexable", True) and C.url_key(p["url"]) != start and \
-                            words[0] in C.content_stems(p.get("title", "") + " " + p.get("h1", "")):
+                    own = _topic_stems(_page_topic(p)) - common
+                    if p.get("indexable", True) and C.url_key(p["url"]) != start and words[0] in own and \
+                            len(own & vocab) * 2 >= len(own):
                         cand = (len(p["inlinks"]), p["url"])
                         best = max(best, cand) if best else cand
                 hub = best[1] if best else None

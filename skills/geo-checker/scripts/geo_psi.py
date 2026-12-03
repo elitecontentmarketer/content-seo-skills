@@ -3,8 +3,9 @@
 
     python3 scripts/geo_psi.py --urls top.txt [--top 10] [--strategy mobile] [--env-file .env] [--out psi.json]
 
-Works without a key at low volume. If Google says the quota is used up, the user can add their own
-PAGESPEED_API_KEY to the local .env and pass --env-file .env. The script reads that one line of
+Needs a key in practice: calls without one share one daily quota with every other keyless caller,
+which is usually used up. The user adds their own PAGESPEED_API_KEY to the local .env and passes
+--env-file .env. The script reads that one line of
 the file only, never prints it, and never writes it to the output. Informational only: the report
 never claims Core Web Vitals change whether a page is cited.
 """
@@ -22,8 +23,10 @@ from geo_site import read_url_list  # noqa: E402
 from geo_signals import write_out  # noqa: E402
 
 KEY_NAME = "PAGESPEED_API_KEY"
-QUOTA_MESSAGE = ("PageSpeed's keyless quota is used up. Wait a minute, or add your own PAGESPEED_API_KEY "
-                 "to your local .env and pass --env-file .env.")
+QUOTA_MESSAGE = ("PageSpeed's shared quota for calls without a key is used up for today. Add your own "
+                 "PAGESPEED_API_KEY to your local .env and pass --env-file .env (a key takes two minutes: "
+                 "https://developers.google.com/speed/docs/insights/v5/get-started).")
+KEYED_QUOTA_MESSAGE = "Your PageSpeed key has reached its quota. Try again later or lower --top."
 
 
 def read_key(path: str) -> str:
@@ -54,12 +57,13 @@ def read_key(path: str) -> str:
 
 def run(urls: list, strategy: str = "mobile", runner=None, key: str | None = None) -> dict:
     runner = runner or pagespeed.run
+    # One key decides the request, the redaction and the message: --env-file, else an already
+    # exported PAGESPEED_API_KEY. Passing "" stops pagespeed.run from reading .env on its own.
+    key = key or os.environ.get(KEY_NAME, "")
     results, errors = [], []
     for u in urls:
         try:
-            kw = {"strategy": strategy, "categories": ("performance",)}
-            if key:
-                kw["key"] = key
+            kw = {"strategy": strategy, "categories": ("performance",), "key": key}
             raw = runner(u, **kw)
             s = pagespeed.summary(raw)
             # When Google has no data for the page itself it returns the whole site's data and sets
@@ -71,7 +75,7 @@ def run(urls: list, strategy: str = "mobile", runner=None, key: str | None = Non
             quota = "quota" in msg.lower()
             if key:
                 msg = msg.replace(key, "***")
-            errors.append({"url": u, "error": QUOTA_MESSAGE if quota else msg})
+            errors.append({"url": u, "error": (KEYED_QUOTA_MESSAGE if key else QUOTA_MESSAGE) if quota else msg})
             if quota:
                 break
     return {"strategy": strategy, "results": results, "errors": errors}

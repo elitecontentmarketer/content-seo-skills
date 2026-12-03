@@ -119,8 +119,15 @@ folder per run (here `run/`).
      `printf 'user = "%s:%s"\n' "$DATAFORSEO_LOGIN" "$DATAFORSEO_PASSWORD" | curl -s -K - -H 'Content-Type: application/json' -d @run/req_<n>.json https://api.dataforseo.com/v3/serp/google/organic/live/advanced -o run/raw/<n>.json`. The MCP `api_request` tool (with
      `noAiMode: true`) also works but puts every full response in the conversation. For SerpApi,
      follow any `page_token` immediately and save `{"initial": ..., "followup": ...}`.
-   - `python3 scripts/aio_ingest.py --raw run/raw --provider dataforseo --prepared run/prepared.json --pages run/after.csv --out run/observations.json`
-     (use `--pages run/urls.csv` when the export has no page column). A failed request (for
+   - DataForSEO sometimes hides cited pages behind Google redirect links (`google.com/goto?url=`).
+     Turn them back into real pages before reading the results: `python3 scripts/aio_goto.py --raw run/raw --out run/goto_req`
+     writes one request file per 100 links (it says when there are none). Tell the user the cost
+     (about $0.001 per file, same DataForSEO account, only those links are sent), run
+     `mkdir -p run/goto`, and send each file the same way to `https://api.dataforseo.com/v3/appendix/goto_url_converter`, saving each
+     response as `run/goto/<n>.json`. Each takes 40 to 60 seconds; use `--max-time 300`.
+   - `python3 scripts/aio_ingest.py --raw run/raw --provider dataforseo --prepared run/prepared.json --pages run/after.csv --goto run/goto --out run/observations.json`
+     (leave out `--goto` if no links were hidden or the user said no)
+     and use `--pages run/urls.csv` when the export has no page column. A failed request (for
      example a login error) is kept as "unknown" with its reason; the other responses still count.
    - Re-run `aio_compare.py` with `--observations run/observations.json`, then `aio_report.py`
      with `--observations` too.
@@ -139,7 +146,8 @@ the wording most:
   point to an AI Overview, and Low-likelihood rows never do (rules 21 to 24).
 - No `llms.txt`, "AI schema" or "optimising for AI": Google says none is needed (rule 5).
 - Being cited while ranking outside the top 10 is normal, so report it as information (rule 6).
-- `user_citation: unknown` means some cited sources came back as hidden Google redirect links; say
+- `user_citation: unknown` means some cited sources stayed hidden behind Google redirect links
+  (the converter step was skipped or could not resolve them); say
   "could not tell whether you are cited", never "not cited".
 - Every suggestion is a test; Google promises no citation (rule 25).
 

@@ -68,9 +68,12 @@ not indexed" and a canonical Google picked differently.
   with columns `url,verdict,google_canonical,coverage_state,robots_state,last_crawl`. Scripts never
   see Google credentials.
 
-**Connected B: PageSpeed Insights (optional, rule 23).** `geo_psi.py` works without a key at low
-volume. If Google reports the quota is used up, the user can create their own key under their own
-Google sign-in (same sign-up flow as above) and put it in `.env` as `PAGESPEED_API_KEY`. Before
+**Connected B: PageSpeed Insights (optional, rule 23).** Plan on a key. Calls without one
+share a single daily quota with everyone else calling without a key, and in testing (December 2026)
+that quota was used up on every try. A key costs nothing and allows 25,000 calls a day. The user
+makes it under their own Google sign-in (same sign-up flow as above): open
+https://developers.google.com/speed/docs/insights/v5/get-started, choose "Get a Key", pick or
+create a project, then copy the key into `.env` as `PAGESPEED_API_KEY`. Before
 writing `.env`, check that `.gitignore` in the current folder lists `.env`; if it does not, ask to
 add the line. `--env-file .env` makes the script read only that one line, never print it and never
 write it to the output. Top 10 pages, mobile, field data only. Never claim it changes citations.
@@ -108,8 +111,8 @@ scripts create missing output folders themselves; `mkdir -p run` up front does n
    and URL Inspection rows to `run/inspect.csv`. For Core Web Vitals, pass the Search Console CSV
    (or any URL list, best pages first):
    `python3 scripts/geo_psi.py --urls run/gsc_pages.csv --top 10 --out run/psi.json`
-   Keyless calls can be refused at once when Google's shared quota is used up; then skip rule 23 and
-   say so, or, if the user has a key in `.env`, add `--env-file .env`:
+   Without a key this usually stops at once on Google's shared quota; then skip rule 23 and say so.
+   With a key in `.env`, add `--env-file .env`:
    `python3 scripts/geo_psi.py --env-file .env --urls run/gsc_pages.csv --top 10 --out run/psi.json`.
 5. **Rank.**
    `python3 scripts/geo_rank.py --pages run/pages.json --site run/site.json [--gsc run/gsc_pages.csv] [--inspect run/inspect.csv] [--psi run/psi.json] --out run/ranked.json --csv run/ranked.csv`

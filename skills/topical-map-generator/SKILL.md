@@ -133,7 +133,9 @@ Scripts live in `scripts/` (Python 3.9+, nothing to install). Every script takes
    Edit the draft: name parents in plain words, move clusters, set each `hub_url` (null if no
    hub exists), drop parents the business cannot speak to. Save as `hierarchy.json`. Write
    `values.csv` (`lead_query,value`, 0-3) from the user's answers; 0 drops a topic. Topics the
-   draft could not place sit under "Not grouped yet": move each or drop it. Put customer
+   draft could not place sit under "Not grouped yet": move each or drop it. The draft only makes
+   a page a hub when it links to the topics from its own sentences or its headline names them, so
+   on a large site expect a long "Not grouped yet" list rather than wrong hubs. Put customer
    questions in `questions.txt` if they gave any. Re-run:
    `python3 scripts/map_topics.py --site site.json --clusters clusters.json --hierarchy hierarchy.json --values values.csv --questions questions.txt --out map.json`
 7. Links: `python3 scripts/audit_links.py --site site.json --map map.json --hierarchy hierarchy.json --out links.json`

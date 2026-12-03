@@ -6,7 +6,7 @@ Read this before adding or changing a skill. `tools/validate.py` enforces the pa
 
 Other SEO skill packs exist. Ours is different in three ways, and every skill must show all three:
 
-1. **Free data only.** Google Search Console, PageSpeed Insights (keyless works at low volume),
+1. **Free data only.** Google Search Console, PageSpeed Insights (needs the user's own key; keyless quota is shared and usually spent),
    pages fetched directly, the user's own exports, and open-source MCP servers with free tiers.
    No Ahrefs, Semrush, Moz, SE Ranking or other paid dependency. An optional paid source may be
    mentioned only as "if you already have it", never required.

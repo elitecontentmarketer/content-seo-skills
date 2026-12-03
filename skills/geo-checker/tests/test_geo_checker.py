@@ -5,6 +5,7 @@ import contextlib
 import datetime as dt
 import io
 import json
+from unittest import mock
 import os
 import re
 import sys
@@ -610,6 +611,19 @@ class PsiTests(unittest.TestCase):
             raise geo_psi.pagespeed.PageSpeedError("PageSpeed's quota without a key is used up.")
         out = geo_psi.run(["https://a.example/", "https://b.example/"], runner=boom)
         self.assertEqual(len(out["errors"]), 1)
+        self.assertIn("for today", out["errors"][0]["error"])
+        self.assertNotIn("Wait a minute", out["errors"][0]["error"])
+        out = geo_psi.run(["https://a.example/"], runner=boom, key="SECRETKEY123")
+        self.assertEqual(out["errors"][0]["error"], geo_psi.KEYED_QUOTA_MESSAGE)
+        self.assertNotIn("SECRETKEY123", json.dumps(out))
+        seen = []
+        with mock.patch.dict(os.environ, {"PAGESPEED_API_KEY": "ENVKEY456"}):
+            out = geo_psi.run(["https://a.example/"], runner=lambda u, **k: seen.append(k["key"]) or boom(u))
+        self.assertEqual(seen, ["ENVKEY456"])
+        self.assertEqual(out["errors"][0]["error"], geo_psi.KEYED_QUOTA_MESSAGE)
+        with mock.patch.dict(os.environ, {}, clear=True):
+            geo_psi.run(["https://a.example/"], runner=lambda u, **k: seen.append(k["key"]) or boom(u))
+        self.assertEqual(seen[-1], "")   # explicit "": pagespeed.run must not go reading .env itself
 
 
 # ====================================================================== review regressions

@@ -195,3 +195,52 @@ class TestGoogleRedirectLinks(unittest.TestCase):
         rec = dfs("dataforseo_goto_hidden.json")
         self.assertIsNone(rec["organic"][0]["url"])
         self.assertEqual(rec["organic"][0]["host"], "other.com")
+
+
+class TestGotoConverter(unittest.TestCase):
+    """aio_goto.py collects hidden links; saved goto_url_converter responses resolve them."""
+
+    def test_converter_resolves_own_page_to_cited(self):
+        goto = ing.load_goto(fx("goto", "converter_own_site.json"))
+        self.assertEqual(goto["CAESabc2"], "https://example.com/blog/content-brief/")  # text fragment dropped
+        self.assertNotIn("CAESzzz", goto)  # a link the converter could not resolve stays hidden
+        rec = ing.parse_dataforseo(load(fx("raw", "dataforseo", "dataforseo_goto_own_site.json")), goto)
+        self.assertNotIn("google.com", json.dumps(rec["cited"]))
+        self.assertEqual(obs(rec)["user_citation"], "cited")
+
+    def test_failed_converter_changes_nothing(self):
+        goto = ing.load_goto(fx("goto", "converter_failed.json"))
+        self.assertEqual(goto, {})
+        o = obs(ing.parse_dataforseo(load(fx("raw", "dataforseo", "dataforseo_goto_hidden.json")), goto))
+        self.assertEqual(o["user_citation"], "unknown")
+
+    def test_plain_mapping_and_www_form_match(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "map.json")
+            with open(f, "w") as fh:
+                json.dump({"https://www.google.com/goto?url=CAESabc2": "https://example.com/blog/content-brief/"}, fh)
+            self.assertEqual(ing.load_goto(f), {"CAESabc2": "https://example.com/blog/content-brief/"})
+
+    def test_aio_goto_writes_batches_and_ingest_uses_them(self):
+        with tempfile.TemporaryDirectory() as d:
+            req = os.path.join(d, "req")
+            r = run_script("aio_goto.py", "--raw", fx("raw", "dataforseo"), "--out", req)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            body = load(os.path.join(req, "1.json"))
+            links = body[0]["goto_urls"]
+            self.assertEqual(len(links), len(set(links)))
+            self.assertIn("https://google.com/goto?url=CAESabc2", links)
+            out = os.path.join(d, "obs.json")
+            r = run_script("aio_ingest.py", "--raw", fx("raw", "dataforseo", "dataforseo_goto_own_site.json"),
+                           "--provider", "dataforseo", "--prepared", fx("prepared_sample.json"),
+                           "--pages", fx("pages.csv"), "--now", "2026-12-03",
+                           "--goto", fx("goto"), "--out", out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(load(out)["observations"][0]["user_citation"], "cited")
+
+    def test_no_links_is_not_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = run_script("aio_goto.py", "--raw", fx("raw", "dataforseo", "dataforseo_present.json"),
+                           "--out", os.path.join(d, "req"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("nothing to convert", r.stdout)
