@@ -1,0 +1,6 @@
+{
+  "_note": "Intent is a label for sorting only. It never carries a number and never changes the likelihood score (rules.md rule 10).",
+  "transactional": ["buy", "price", "prices", "pricing", "cheap", "discount", "coupon", "promo", "deal", "deals", "order", "trial", "download", "subscribe", "for sale", "cost", "black friday", "cyber monday", "discount", "promo code", "coupon code", "free trial"],
+  "commercial": ["best", "top", "vs", "versus", "review", "reviews", "compare", "comparison", "alternative", "alternatives"],
+  "navigational": ["login", "log in", "sign in", "signin", "official site", "official website", "contact", "customer service", "support"]
+}

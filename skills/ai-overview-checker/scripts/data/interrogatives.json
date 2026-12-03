@@ -1,0 +1,32 @@
+{
+  "_note": "First-word points for the likelihood score (rules.md rule 7). Rates and sample sizes are from arXiv:2605.14021 v2, Table 4. Points are a ranking aid, about 0.53 to 0.55 times the study rate, not probabilities. Words with fewer than 50 queries in the study get the pooled question-form points instead of their own rate.",
+  "words": {
+    "how": {"points": 45, "rate": "84.3%", "n": 535},
+    "has": {"points": 43, "rate": "80.5%", "n": 87},
+    "why": {"points": 40, "rate": "73.4%", "n": 139},
+    "when": {"points": 39, "rate": "72.6%", "n": 431},
+    "are": {"points": 36, "rate": "68.1%", "n": 72},
+    "where": {"points": 35, "rate": "65.5%", "n": 1092},
+    "what": {"points": 33, "rate": "60.6%", "n": 663},
+    "is": {"points": 30, "rate": "55.5%", "n": 533},
+    "who": {"points": 25, "rate": "47.9%", "n": 353},
+    "did": {"points": 21, "rate": "39.8%", "n": 211}
+  },
+  "small_sample_words": {
+    "can": {"rate": "97.1%", "n": 35},
+    "was": {"rate": "50.0%", "n": 32},
+    "does": {"rate": "100.0%", "n": 12},
+    "which": {"rate": "100.0%", "n": 2},
+    "do": {"rate": "100.0%", "n": 1}
+  },
+  "aliases": {"how-to": "how", "howto": "how", "how's": "how", "hows": "how", "what's": "what", "whats": "what",
+              "who's": "who", "whos": "who", "where's": "where", "wheres": "where", "when's": "when", "why's": "why"},
+  "other_question_words": ["should", "will", "would", "could", "were", "have", "had", "whose", "whom", "isn't", "can't", "doesn't", "don't"],
+  "other_question_points": 35,
+  "other_question_note": "pooled question-form rate 64.7% (n=4,198) scaled like the per-word points; used for small-sample words (n < 50) and for question words the study did not list",
+  "word_count_points": {"1": 4, "2": 0, "3": 5, "4": 10, "5": 18, "6": 28},
+  "non_question_six_plus_points": 22,
+  "question_floor": "medium",
+  "question_floor_note": "any question-form query scores at least the Medium threshold: question-form queries showed an overview 64.7% of the time against 9.5% for non-questions, and even the lowest interrogative ('did', 39.8%) ran about 4 times the non-question rate",
+  "thresholds": {"high": 60, "medium": 30}
+}

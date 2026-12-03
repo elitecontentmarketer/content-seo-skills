@@ -1,0 +1,26 @@
+query,clicks,impressions,position
+spf record,240,4800,7.0
+spf record,120,4000,11.0
+spf records,40,1200,8.0
+how to set up spf record,80,1000,5.0
+spf record setup,40,1600,9.0
+spf record setup,0,400,14.0
+dkim setup,160,2400,5.0
+how to set up dkim,80,1200,4.0
+dmarc record,80,2000,6.0
+what is dmarc,120,1600,3.0
+bounce rate,400,3200,1.1
+bounce rate,40,1600,8.0
+high bounce rate fix,40,600,2.0
+email warm-up schedule,0,6000,30.0
+email warmup schedule,0,2000,32.0
+best email marketing software,200,8000,10.0
+email marketing software,40,3200,13.0
+email list cleaning,40,1200,13.0
+email deliverability,80,1120,3.0
+email deliverability,0,80,19.0
+email deliverability,0,160,17.0
+dedicated ip vs shared ip,0,120,24.0
+postlark,800,1600,0.0
+postlark login,320,400,0.0
+spf records setup,1,20,11

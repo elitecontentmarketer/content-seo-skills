@@ -1,0 +1,77 @@
+{
+  "run_date": "2026-12-03",
+  "pages": [
+    {
+      "url": "https://example.com/podcast-transcription/",
+      "final_url": "https://example.com/podcast-transcription/",
+      "source": "fetched",
+      "status": 200,
+      "eligible": true,
+      "blockers": [],
+      "notes": [],
+      "needs_js": false,
+      "words": 371,
+      "thin": false,
+      "latest_year": null,
+      "stale_year": false,
+      "freshness_relevant": true,
+      "sections": [
+        {"heading": "What is podcast transcription software?", "level": 2,
+         "text": "Podcast transcription software is a tool that turns recorded podcast audio into written text. Most tools also add timestamps.",
+         "words": 19, "ordered_steps": 0},
+        {"heading": "Does it handle two speakers?", "level": 2,
+         "text": "Yes, it labels two speakers.", "words": 5, "ordered_steps": 0},
+        {"heading": "How to transcribe an episode", "level": 2,
+         "text": "Export the final episode as an MP3 file. Upload the file to the transcription software.\nCheck the names of each speaker.",
+         "words": 21, "ordered_steps": 3}
+      ]
+    },
+    {
+      "url": "https://example.com/best-transcription/",
+      "final_url": "https://example.com/best-transcription/",
+      "source": "fetched",
+      "status": 200,
+      "eligible": true,
+      "blockers": [],
+      "notes": [
+        "cannot judge: the text only appears after JavaScript runs. Paste the page text instead"
+      ],
+      "needs_js": true,
+      "words": 3,
+      "thin": false,
+      "latest_year": null,
+      "stale_year": false,
+      "freshness_relevant": false,
+      "sections": []
+    },
+    {
+      "url": "https://example.com/podcast-transcription-guide/",
+      "final_url": "https://example.com/podcast-transcription-guide/",
+      "source": "fetched",
+      "status": 200,
+      "eligible": false,
+      "blockers": [
+        "has a noindex tag (a setting that tells Google not to list the page), so it stays out of search and AI features"
+      ],
+      "notes": [],
+      "needs_js": false,
+      "words": 180,
+      "thin": true,
+      "latest_year": 2024,
+      "stale_year": true,
+      "freshness_relevant": false,
+      "sections": [
+        {"heading": "Intro", "level": 0,
+         "text": "Podcast transcription is the process of turning a podcast episode into text.",
+         "words": 13, "ordered_steps": 0}
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://example.com/private/",
+      "problem": "robots.txt asks crawlers not to fetch this page; skipped"
+    }
+  ],
+  "merge_candidates": []
+}

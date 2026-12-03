@@ -1,0 +1,42 @@
+{
+  "run_date": "2026-12-03",
+  "year": 2026,
+  "targets": [
+    {
+      "query": "podcast transcription software",
+      "impressions": 4200,
+      "intent": "commercial",
+      "freshness": true,
+      "top_page": "https://example.com/podcast-transcription/",
+      "mapping_source": "gsc",
+      "cannibalisation": null
+    },
+    {
+      "query": "transcribe podcast episode",
+      "impressions": 1000,
+      "intent": "informational",
+      "freshness": false,
+      "top_page": "https://example.com/podcast-transcription/",
+      "mapping_source": "gsc",
+      "cannibalisation": {
+        "pages": [
+          "https://example.com/podcast-transcription/",
+          "https://example.com/best-transcription/"
+        ],
+        "shares": [
+          0.7,
+          0.3
+        ]
+      }
+    },
+    {
+      "query": "what is podcast transcription",
+      "impressions": 400,
+      "intent": "informational",
+      "freshness": false,
+      "top_page": "https://example.com/podcast-transcription-guide/",
+      "mapping_source": "gsc",
+      "cannibalisation": null
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "version": "0.1.synthetic",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "tasks_count": 1,
+ "tasks": [
+  {
+   "id": "synthetic-task-id",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0.004,
+   "data": {
+    "api": "serp",
+    "function": "live",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "why use internal links",
+    "location_code": 2840,
+    "language_code": "en",
+    "device": "desktop",
+    "depth": 20,
+    "load_async_ai_overview": true
+   },
+   "result": [
+    {
+     "keyword": "why use internal links",
+     "type": "organic",
+     "se_domain": "google.com",
+     "location_code": 2840,
+     "language_code": "en",
+     "datetime": "2026-12-02 09:15:00 +00:00",
+     "items_count": 5,
+     "items": [
+      {
+       "type": "organic",
+       "rank_group": 1,
+       "rank_absolute": 2,
+       "domain": "site1.example.org",
+       "url": "https://site1.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 2,
+       "rank_absolute": 3,
+       "domain": "site2.example.org",
+       "url": "https://site2.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 3,
+       "rank_absolute": 4,
+       "domain": "site3.example.org",
+       "url": "https://site3.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 4,
+       "rank_absolute": 5,
+       "domain": "site4.example.org",
+       "url": "https://site4.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 5,
+       "rank_absolute": 6,
+       "domain": "site5.example.org",
+       "url": "https://site5.example.org/post/",
+       "title": "t"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

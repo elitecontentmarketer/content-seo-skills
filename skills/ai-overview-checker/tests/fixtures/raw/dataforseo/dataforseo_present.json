@@ -1,0 +1,231 @@
+{
+ "version": "0.1.synthetic",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "tasks_count": 1,
+ "tasks": [
+  {
+   "id": "synthetic-task-id",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0.004,
+   "data": {
+    "api": "serp",
+    "function": "live",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "what is a content brief",
+    "location_code": 2840,
+    "language_code": "en",
+    "device": "desktop",
+    "depth": 20,
+    "load_async_ai_overview": true
+   },
+   "result": [
+    {
+     "keyword": "what is a content brief",
+     "type": "organic",
+     "se_domain": "google.com",
+     "location_code": 2840,
+     "language_code": "en",
+     "datetime": "2026-12-02 09:15:00 +00:00",
+     "items_count": 21,
+     "items": [
+      {
+       "type": "ai_overview",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "asynchronous_ai_overview": true,
+       "markdown": "A content brief is a document that ...",
+       "items": [
+        {
+         "type": "ai_overview_element",
+         "title": null,
+         "text": "A content brief is a document that ...",
+         "references": [
+          {
+           "type": "ai_overview_reference",
+           "source": "Example",
+           "domain": "www.example.com",
+           "url": "https://www.example.com/blog/content-brief/#section",
+           "title": "What is a content brief"
+          }
+         ]
+        }
+       ],
+       "references": [
+        {
+         "type": "ai_overview_reference",
+         "source": "Other",
+         "domain": "site3.example.org",
+         "url": "https://site3.example.org/post/",
+         "title": "Other"
+        }
+       ]
+      },
+      {
+       "type": "organic",
+       "rank_group": 1,
+       "rank_absolute": 2,
+       "domain": "site1.example.org",
+       "url": "https://site1.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 2,
+       "rank_absolute": 3,
+       "domain": "site2.example.org",
+       "url": "https://site2.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 3,
+       "rank_absolute": 4,
+       "domain": "site3.example.org",
+       "url": "https://site3.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 4,
+       "rank_absolute": 5,
+       "domain": "site4.example.org",
+       "url": "https://site4.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 5,
+       "rank_absolute": 6,
+       "domain": "site5.example.org",
+       "url": "https://site5.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 6,
+       "rank_absolute": 7,
+       "domain": "site6.example.org",
+       "url": "https://site6.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 7,
+       "rank_absolute": 8,
+       "domain": "site7.example.org",
+       "url": "https://site7.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 8,
+       "rank_absolute": 9,
+       "domain": "site8.example.org",
+       "url": "https://site8.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 9,
+       "rank_absolute": 10,
+       "domain": "site9.example.org",
+       "url": "https://site9.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 10,
+       "rank_absolute": 11,
+       "domain": "site10.example.org",
+       "url": "https://site10.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 11,
+       "rank_absolute": 12,
+       "domain": "site11.example.org",
+       "url": "https://site11.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 12,
+       "rank_absolute": 13,
+       "domain": "site12.example.org",
+       "url": "https://site12.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 13,
+       "rank_absolute": 14,
+       "domain": "site13.example.org",
+       "url": "https://site13.example.org/post/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 14,
+       "rank_absolute": 15,
+       "domain": "www.example.com",
+       "url": "https://www.example.com/blog/content-brief/?utm_source=x",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 15,
+       "rank_absolute": 16,
+       "domain": "site15.example.org",
+       "url": "https://site15.example.org/p/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 16,
+       "rank_absolute": 17,
+       "domain": "site16.example.org",
+       "url": "https://site16.example.org/p/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 17,
+       "rank_absolute": 18,
+       "domain": "site17.example.org",
+       "url": "https://site17.example.org/p/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 18,
+       "rank_absolute": 19,
+       "domain": "site18.example.org",
+       "url": "https://site18.example.org/p/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 19,
+       "rank_absolute": 20,
+       "domain": "site19.example.org",
+       "url": "https://site19.example.org/p/",
+       "title": "t"
+      },
+      {
+       "type": "organic",
+       "rank_group": 20,
+       "rank_absolute": 21,
+       "domain": "site20.example.org",
+       "url": "https://site20.example.org/p/",
+       "title": "t"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "run_date": "2026-12-03",
+  "year": 2026,
+  "targets": [
+    {
+      "id": "t1",
+      "query": "podcast transcription software",
+      "top_page": "https://example.com/podcast-transcription/",
+      "pages_to_check": [
+        "https://example.com/podcast-transcription/"
+      ],
+      "subqueries": [
+        {
+          "id": "t1-s1",
+          "text": "how much does podcast transcription cost",
+          "type": "implicit need",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s2",
+          "text": "does podcast transcription software handle two speakers",
+          "type": "implicit need",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s3",
+          "text": "podcast transcription for court hearings",
+          "type": "contextual variation",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s4",
+          "text": "court transcription rules",
+          "type": "contextual variation",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s5",
+          "text": "court transcript format",
+          "type": "contextual variation",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s6",
+          "text": "transcription speaker labels",
+          "type": "implicit need",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s7",
+          "text": "speaker identification accuracy",
+          "type": "implicit need",
+          "source": "generated"
+        },
+        {
+          "id": "t1-s8",
+          "text": "what is podcast transcription",
+          "type": "disambiguation",
+          "source": "from Search Console"
+        },
+        {
+          "id": "t1-s9",
+          "text": "otter vs descript",
+          "type": "comparison",
+          "source": "generated"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "query": "transcribe podcast episode",
+      "top_page": "https://example.com/podcast-transcription/",
+      "pages_to_check": [
+        "https://example.com/podcast-transcription/",
+        "https://example.com/best-transcription/"
+      ],
+      "subqueries": [
+        {
+          "id": "t2-s1",
+          "text": "how to transcribe a podcast episode",
+          "type": "next step",
+          "source": "generated"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "query": "what is podcast transcription",
+      "top_page": "https://example.com/podcast-transcription-guide/",
+      "pages_to_check": [
+        "https://example.com/podcast-transcription-guide/"
+      ],
+      "subqueries": [
+        {
+          "id": "t3-s1",
+          "text": "podcast transcription meaning",
+          "type": "reformulation",
+          "source": "generated"
+        }
+      ]
+    }
+  ]
+}

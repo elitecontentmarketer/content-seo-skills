@@ -1,0 +1,12 @@
+- email deliverability checklist
+what is email deliverability
+how to improve email deliverability
+email deliverability tips
+spf record example
+what is an spf record
+spf records example
+dkim vs dmarc
+best email deliverability tools
+email warm up schedule
+1. email warm-up schedule template
+why do my emails go to spam

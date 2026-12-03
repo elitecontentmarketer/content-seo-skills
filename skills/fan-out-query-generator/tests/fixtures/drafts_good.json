@@ -1,0 +1,66 @@
+{
+  "targets": [
+    {
+      "query": "podcast transcription software",
+      "subqueries": [
+        {
+          "text": "how much does podcast transcription cost",
+          "type": "implicit need"
+        },
+        {
+          "text": "otter vs descript for podcasts",
+          "type": "comparison"
+        },
+        {
+          "text": "how to transcribe a podcast episode",
+          "type": "next step"
+        },
+        {
+          "text": "does podcast transcription software handle two speakers",
+          "type": "implicit need"
+        },
+        {
+          "text": "podcast transcription accuracy on real episodes",
+          "type": "implicit need"
+        },
+        {
+          "text": "what is podcast transcription software",
+          "type": "disambiguation"
+        },
+        {
+          "text": "best podcast transcription software this year",
+          "type": "recency"
+        },
+        {
+          "text": "podcast transcription software for court hearings",
+          "type": "contextual variation"
+        },
+        {
+          "text": "transcribe interview podcast with speaker labels",
+          "type": "reformulation"
+        }
+      ],
+      "skipped": {}
+    },
+    {
+      "query": "what is podcast transcription",
+      "subqueries": [
+        {
+          "text": "podcast transcription meaning",
+          "type": "reformulation"
+        },
+        {
+          "text": "why transcribe a podcast",
+          "type": "implicit need"
+        },
+        {
+          "text": "how to start transcribing podcast episodes",
+          "type": "next step"
+        }
+      ],
+      "skipped": {
+        "disambiguation": "the term has one meaning"
+      }
+    }
+  ]
+}

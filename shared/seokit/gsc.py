@@ -8,6 +8,7 @@ are recognised too.
 from __future__ import annotations
 
 import csv
+import re
 import io
 import json
 import sys
@@ -38,8 +39,17 @@ def _canon(header: str) -> str | None:
     return None
 
 
-def _num(v: str, col: str) -> float:
-    v = (v or "").strip().replace(",", "")
+def _num(v, col: str) -> float:
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        x = float(v)
+        if x != x or x < 0:
+            raise GscError(f"Column {col} has an impossible value: {v!r}")
+        return x / 100 if col == "ctr" and x > 1 else x
+    v = str(v or "").strip().replace("\u00a0", "").replace(" ", "")
+    if re.fullmatch(r"-?\d{1,3}(,\d{3})+(\.\d+)?%?", v):
+        v = v.replace(",", "")            # 1,234 or 1,234.5: thousands separators
+    elif re.fullmatch(r"-?\d+,\d+%?", v):
+        v = v.replace(",", ".")           # 4,5: decimal comma (European exports)
     if not v:
         return 0.0
     pct = v.endswith("%")
@@ -47,24 +57,42 @@ def _num(v: str, col: str) -> float:
         x = float(v.rstrip("%"))
     except ValueError:
         raise GscError(f"Column {col} has a value that is not a number: {v!r}") from None
+    if x != x or x < 0:
+        raise GscError(f"Column {col} has an impossible value: {v!r}")
     if col == "ctr" and (pct or x > 1):
         x = x / 100
     return x
 
 
-def read_rows(path_or_text: str, need: tuple = ()) -> list:
-    """Return a list of dicts with canonical keys. `need` lists columns that must be present."""
-    if "\n" in path_or_text or path_or_text.lstrip().startswith(("[", "{")):
-        text = path_or_text
-    else:
+def _read_file(path: str) -> str:
+    try:
+        with open(path, "rb") as fh:
+            raw = fh.read()
+    except OSError as e:
+        raise GscError(f"Could not open {path}: {e.strerror}") from None
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    for enc in ("utf-8-sig", "cp1252"):
         try:
-            with open(path_or_text, encoding="utf-8-sig") as fh:
-                text = fh.read()
-        except OSError as e:
-            raise GscError(f"Could not open {path_or_text}: {e.strerror}") from None
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("latin-1")
+
+
+def read_rows(path_or_text: str, need: tuple = (), dimensions=None) -> list:
+    """Return a list of dicts with canonical keys. `need` lists columns that must be present.
+    `dimensions` gives the order of an API response's `keys` array, e.g. ("page", "query");
+    without it each key is guessed (URL-like = page, otherwise query)."""
+    if "\n" in path_or_text or path_or_text.lstrip().startswith(("[", "{")):
+        text = path_or_text.lstrip("\ufeff")
+    else:
+        text = _read_file(path_or_text)
+    if not text.strip():
+        raise GscError("The Search Console file is empty.")
     stripped = text.lstrip()
     if stripped.startswith(("[", "{")):
-        rows = _from_json(stripped)
+        rows = _from_json(stripped, dimensions)
     else:
         rows = _from_csv(text)
     if not rows:
@@ -102,36 +130,51 @@ def _from_csv(text: str) -> list:
     return out
 
 
-def _from_json(text: str) -> list:
+def _looks_like_page(v) -> bool:
+    return isinstance(v, str) and (v.startswith(("http://", "https://", "/"))
+                                   or re.match(r"^[\w.-]+\.[a-z]{2,}/", v) is not None)
+
+
+def _from_json(text: str, dimensions=None) -> list:
     try:
         data = json.loads(text)
     except ValueError as e:
         raise GscError(f"The Search Console JSON could not be read: {e}") from None
     if isinstance(data, dict):
+        dimensions = dimensions or data.get("dimensions")
         data = data.get("rows") or data.get("data") or []
+    if not isinstance(data, list):
+        raise GscError("The Search Console JSON has no list of rows.")
     out = []
-    dims = None
     for item in data:
+        if not isinstance(item, dict):
+            raise GscError("The Search Console JSON rows are not objects.")
         row = {}
-        if "keys" in item and isinstance(item["keys"], list):
-            dims = dims or ["query", "page"][: len(item["keys"])]
-            for d, v in zip(dims, item["keys"]):
+        keys = item.get("keys")
+        if keys is None and "key" in item:
+            keys = [item["key"]]
+        if isinstance(keys, list):
+            for i, v in enumerate(keys):
+                if dimensions and i < len(dimensions):
+                    d = _canon(str(dimensions[i])) or str(dimensions[i])
+                else:
+                    d = "page" if _looks_like_page(v) else "query"
                 row[d] = v
         for k, v in item.items():
-            c = _canon(k)
-            if not c or (c == "query" and not isinstance(v, str)):
+            if k in ("keys", "key"):
                 continue
-            row[c] = float(v) if c in NUMERIC else v
-        if "imp" in item and "impressions" not in row:
-            row["impressions"] = float(item["imp"])
-        if "key" in item and "page" not in row and "query" not in row:
-            row["page"] = item["key"]
+            c = _canon(k)
+            if not c or (c in ("query", "page") and not isinstance(v, str)):
+                continue
+            row[c] = _num(v, c) if c in NUMERIC else v
         out.append(row)
     return out
 
 
 def write_rows(rows: list, path: str | None = None) -> None:
     """Save rows (dicts) as a canonical CSV. Use after an approved MCP server returns data."""
+    if any("keys" in r or "key" in r for r in rows):
+        rows = _from_json(json.dumps(rows))
     cols = [c for c in ("query", "page", "clicks", "impressions", "ctr", "position", "date", "country", "device")
             if any(c in r for r in rows)]
     fh = open(path, "w", newline="", encoding="utf-8") if path else sys.stdout

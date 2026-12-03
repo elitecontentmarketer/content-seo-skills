@@ -1,0 +1,14 @@
+{
+  "_note": "Things the report never recommends and whose absence is never a finding. If the user asks, answer from references/rules.md (Folklore) and say the evidence is vendor-only.",
+  "items": [
+    {"id": "faq_schema", "label": "FAQ schema", "why": "No primary source ties FAQPage markup to AI answers. Google limited FAQ rich results to a few government and health sites in 2023."},
+    {"id": "howto_schema", "label": "HowTo schema", "why": "Google dropped HowTo rich results in 2023. No engine documents using it for AI answers."},
+    {"id": "speakable_schema", "label": "Speakable schema", "why": "A beta for Google Assistant news readouts; nothing links it to AI search."},
+    {"id": "answer_block_length", "label": "Fixed answer-block lengths (for example 40-60 words)", "why": "Vendor advice only; no engine publishes a target length."},
+    {"id": "sentence_length", "label": "15-20 word sentences", "why": "No engine documents a sentence-length preference."},
+    {"id": "word_count_minimum", "label": "Word-count minimums", "why": "Google says there is no preferred word count."},
+    {"id": "refresh_30_days", "label": "Refreshing every 30 days", "why": "No primary source. Changing dates without real changes goes against Google's guidance."},
+    {"id": "allow_training_to_rank", "label": "Allowing training bots so you rank", "why": "Vendors document training bots (GPTBot, ClaudeBot, Google-Extended) as separate from the bots that build search answers."},
+    {"id": "llms_txt_ranking", "label": "llms.txt as a ranking factor", "why": "Google says Search does not use it; no other major engine has committed to it."}
+  ]
+}

@@ -1,0 +1,121 @@
+query,page,clicks,impressions,ctr,position,date
+spf record,https://example.com/spf-guide/,6,120,0.05,8,2026-11-01
+spf record,https://example.com/spf-guide/,6,120,0.05,8,2026-11-02
+spf record,https://example.com/spf-guide/,6,120,0.05,9,2026-11-03
+spf record,https://example.com/spf-guide/,6,120,0.05,8,2026-11-04
+spf record,https://example.com/spf-guide/,6,120,0.05,7,2026-11-05
+spf record,https://example.com/spf-record-setup/,3,100,0.03,12,2026-11-01
+spf record,https://example.com/spf-record-setup/,3,100,0.03,11,2026-11-02
+spf record,https://example.com/spf-record-setup/,3,100,0.03,12,2026-11-03
+spf record,https://example.com/spf-record-setup/,3,100,0.03,13,2026-11-04
+spf record,https://example.com/spf-record-setup/,3,100,0.03,12,2026-11-05
+spf records,https://example.com/spf-guide/,1,30,0.0333,9,2026-11-01
+spf records,https://example.com/spf-guide/,1,30,0.0333,9,2026-11-02
+spf records,https://example.com/spf-guide/,1,30,0.0333,9,2026-11-03
+spf records,https://example.com/spf-guide/,1,30,0.0333,9,2026-11-04
+spf records,https://example.com/spf-guide/,1,30,0.0333,9,2026-11-05
+how to set up spf record,https://example.com/spf-guide/,2,25,0.08,6,2026-11-01
+how to set up spf record,https://example.com/spf-guide/,2,25,0.08,6,2026-11-02
+how to set up spf record,https://example.com/spf-guide/,2,25,0.08,6,2026-11-03
+how to set up spf record,https://example.com/spf-guide/,2,25,0.08,6,2026-11-04
+how to set up spf record,https://example.com/spf-guide/,2,25,0.08,6,2026-11-05
+spf record setup,https://example.com/spf-record-setup/,1,40,0.025,10,2026-11-01
+spf record setup,https://example.com/spf-record-setup/,1,40,0.025,10,2026-11-02
+spf record setup,https://example.com/spf-record-setup/,1,40,0.025,10,2026-11-03
+spf record setup,https://example.com/spf-record-setup/,1,40,0.025,10,2026-11-04
+spf record setup,https://example.com/spf-record-setup/,1,40,0.025,10,2026-11-05
+spf record setup,https://example.com/spf-guide/,0,10,0.0,15,2026-11-01
+spf record setup,https://example.com/spf-guide/,0,10,0.0,15,2026-11-02
+spf record setup,https://example.com/spf-guide/,0,10,0.0,15,2026-11-03
+spf record setup,https://example.com/spf-guide/,0,10,0.0,15,2026-11-04
+spf record setup,https://example.com/spf-guide/,0,10,0.0,15,2026-11-05
+dkim setup,https://example.com/dkim-setup/,4,60,0.0667,6,2026-11-01
+dkim setup,https://example.com/dkim-setup/,4,60,0.0667,6,2026-11-02
+dkim setup,https://example.com/dkim-setup/,4,60,0.0667,6,2026-11-03
+dkim setup,https://example.com/dkim-setup/,4,60,0.0667,6,2026-11-04
+dkim setup,https://example.com/dkim-setup/,4,60,0.0667,6,2026-11-05
+how to set up dkim,https://example.com/dkim-setup/,2,30,0.0667,5,2026-11-01
+how to set up dkim,https://example.com/dkim-setup/,2,30,0.0667,5,2026-11-02
+how to set up dkim,https://example.com/dkim-setup/,2,30,0.0667,5,2026-11-03
+how to set up dkim,https://example.com/dkim-setup/,2,30,0.0667,5,2026-11-04
+how to set up dkim,https://example.com/dkim-setup/,2,30,0.0667,5,2026-11-05
+dmarc record,https://example.com/dmarc-explained/,2,50,0.04,7,2026-11-01
+dmarc record,https://example.com/dmarc-explained/,2,50,0.04,7,2026-11-02
+dmarc record,https://example.com/dmarc-explained/,2,50,0.04,7,2026-11-03
+dmarc record,https://example.com/dmarc-explained/,2,50,0.04,7,2026-11-04
+dmarc record,https://example.com/dmarc-explained/,2,50,0.04,7,2026-11-05
+what is dmarc,https://example.com/dmarc-explained/,3,40,0.075,4,2026-11-01
+what is dmarc,https://example.com/dmarc-explained/,3,40,0.075,4,2026-11-02
+what is dmarc,https://example.com/dmarc-explained/,3,40,0.075,4,2026-11-03
+what is dmarc,https://example.com/dmarc-explained/,3,40,0.075,4,2026-11-04
+what is dmarc,https://example.com/dmarc-explained/,3,40,0.075,4,2026-11-05
+bounce rate,https://example.com/bounce-rate/,10,80,0.125,2.1,2026-11-01
+bounce rate,https://example.com/bounce-rate/,10,80,0.125,2.1,2026-11-02
+bounce rate,https://example.com/bounce-rate/,10,80,0.125,2.1,2026-11-03
+bounce rate,https://example.com/bounce-rate/,10,80,0.125,2.1,2026-11-04
+bounce rate,https://example.com/bounce-rate/,10,80,0.125,2.1,2026-11-05
+bounce rate,https://example.com/email-deliverability/,1,40,0.025,9,2026-11-01
+bounce rate,https://example.com/email-deliverability/,1,40,0.025,9,2026-11-02
+bounce rate,https://example.com/email-deliverability/,1,40,0.025,9,2026-11-03
+bounce rate,https://example.com/email-deliverability/,1,40,0.025,9,2026-11-04
+bounce rate,https://example.com/email-deliverability/,1,40,0.025,9,2026-11-05
+high bounce rate fix,https://example.com/bounce-rate/,1,15,0.0667,3,2026-11-01
+high bounce rate fix,https://example.com/bounce-rate/,1,15,0.0667,3,2026-11-02
+high bounce rate fix,https://example.com/bounce-rate/,1,15,0.0667,3,2026-11-03
+high bounce rate fix,https://example.com/bounce-rate/,1,15,0.0667,3,2026-11-04
+high bounce rate fix,https://example.com/bounce-rate/,1,15,0.0667,3,2026-11-05
+email warm-up schedule,https://example.com/warmup-tips/,0,150,0.0,31,2026-11-01
+email warm-up schedule,https://example.com/warmup-tips/,0,150,0.0,31,2026-11-02
+email warm-up schedule,https://example.com/warmup-tips/,0,150,0.0,31,2026-11-03
+email warm-up schedule,https://example.com/warmup-tips/,0,150,0.0,31,2026-11-04
+email warm-up schedule,https://example.com/warmup-tips/,0,150,0.0,31,2026-11-05
+email warmup schedule,https://example.com/warmup-tips/,0,50,0.0,33,2026-11-01
+email warmup schedule,https://example.com/warmup-tips/,0,50,0.0,33,2026-11-02
+email warmup schedule,https://example.com/warmup-tips/,0,50,0.0,33,2026-11-03
+email warmup schedule,https://example.com/warmup-tips/,0,50,0.0,33,2026-11-04
+email warmup schedule,https://example.com/warmup-tips/,0,50,0.0,33,2026-11-05
+best email marketing software,https://example.com/best-email-tools/,5,200,0.025,11,2026-11-01
+best email marketing software,https://example.com/best-email-tools/,5,200,0.025,11,2026-11-02
+best email marketing software,https://example.com/best-email-tools/,5,200,0.025,11,2026-11-03
+best email marketing software,https://example.com/best-email-tools/,5,200,0.025,11,2026-11-04
+best email marketing software,https://example.com/best-email-tools/,5,200,0.025,11,2026-11-05
+email marketing software,https://example.com/best-email-tools/,1,80,0.0125,14,2026-11-01
+email marketing software,https://example.com/best-email-tools/,1,80,0.0125,14,2026-11-02
+email marketing software,https://example.com/best-email-tools/,1,80,0.0125,14,2026-11-03
+email marketing software,https://example.com/best-email-tools/,1,80,0.0125,14,2026-11-04
+email marketing software,https://example.com/best-email-tools/,1,80,0.0125,14,2026-11-05
+email list cleaning,https://example.com/email-list-cleaning/,1,30,0.0333,14,2026-11-01
+email list cleaning,https://example.com/email-list-cleaning/,1,30,0.0333,14,2026-11-02
+email list cleaning,https://example.com/email-list-cleaning/,1,30,0.0333,14,2026-11-03
+email list cleaning,https://example.com/email-list-cleaning/,1,30,0.0333,14,2026-11-04
+email list cleaning,https://example.com/email-list-cleaning/,1,30,0.0333,14,2026-11-05
+email deliverability,https://example.com/email-deliverability/,2,28,0.0714,4,2026-11-01
+email deliverability,https://example.com/email-deliverability/,2,28,0.0714,4,2026-11-02
+email deliverability,https://example.com/email-deliverability/,2,28,0.0714,4,2026-11-03
+email deliverability,https://example.com/email-deliverability/,2,28,0.0714,4,2026-11-04
+email deliverability,https://example.com/email-deliverability/,2,28,0.0714,4,2026-11-05
+email deliverability,https://example.com/spf-guide/,0,2,0.0,20,2026-11-01
+email deliverability,https://example.com/spf-guide/,0,2,0.0,20,2026-11-02
+email deliverability,https://example.com/spf-guide/,0,2,0.0,20,2026-11-03
+email deliverability,https://example.com/spf-guide/,0,2,0.0,20,2026-11-04
+email deliverability,https://example.com/spf-guide/,0,2,0.0,20,2026-11-05
+email deliverability,https://example.com/bounce-rate/,0,4,0.0,18,2026-11-01
+email deliverability,https://example.com/bounce-rate/,0,4,0.0,18,2026-11-02
+email deliverability,https://example.com/bounce-rate/,0,4,0.0,18,2026-11-03
+email deliverability,https://example.com/bounce-rate/,0,4,0.0,18,2026-11-04
+email deliverability,https://example.com/bounce-rate/,0,4,0.0,18,2026-11-05
+dedicated ip vs shared ip,https://example.com/old-checklist/,0,3,0.0,25,2026-11-01
+dedicated ip vs shared ip,https://example.com/old-checklist/,0,3,0.0,25,2026-11-02
+dedicated ip vs shared ip,https://example.com/old-checklist/,0,3,0.0,25,2026-11-03
+dedicated ip vs shared ip,https://example.com/old-checklist/,0,3,0.0,25,2026-11-04
+dedicated ip vs shared ip,https://example.com/old-checklist/,0,3,0.0,25,2026-11-05
+postlark,https://example.com/,20,40,0.5,1,2026-11-01
+postlark,https://example.com/,20,40,0.5,1,2026-11-02
+postlark,https://example.com/,20,40,0.5,1,2026-11-03
+postlark,https://example.com/,20,40,0.5,1,2026-11-04
+postlark,https://example.com/,20,40,0.5,1,2026-11-05
+postlark login,https://example.com/,8,10,0.8,1,2026-11-01
+postlark login,https://example.com/,8,10,0.8,1,2026-11-02
+postlark login,https://example.com/,8,10,0.8,1,2026-11-03
+postlark login,https://example.com/,8,10,0.8,1,2026-11-04
+postlark login,https://example.com/,8,10,0.8,1,2026-11-05

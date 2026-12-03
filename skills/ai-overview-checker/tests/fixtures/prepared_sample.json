@@ -1,0 +1,1521 @@
+{
+  "input": {
+    "mode": "gsc",
+    "source": "gsc_queries.csv",
+    "period_days": 90
+  },
+  "settings": {
+    "brand": [
+      "zentrofy"
+    ],
+    "impression_floor": 100,
+    "impression_floor_note": "rule of thumb: 100 impressions per 90 days, scaled",
+    "thresholds": {
+      "high": 60,
+      "medium": 30
+    },
+    "thresholds_note": "bucket thresholds are rules of thumb; the score is a ranking aid, not a probability",
+    "country": "us",
+    "language": "en",
+    "device": "desktop",
+    "location_code": 2840,
+    "check_budget": 30,
+    "seed": 20261203
+  },
+  "counts": {
+    "rows_read": 57,
+    "queries_read": 55,
+    "kept": 48,
+    "dropped_branded": 4,
+    "dropped_tiny": 3,
+    "High": 13,
+    "Medium": 13,
+    "Low": 22
+  },
+  "queries": [
+    {
+      "query": "how long should a blog post be",
+      "clicks": 152.0,
+      "impressions": 7917.0,
+      "pages": [
+        "https://example.com/blog/word-count/"
+      ],
+      "position": 13.0,
+      "ctr": 0.0192,
+      "top_page": "https://example.com/blog/word-count/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "7 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 7,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 7837.8,
+      "check": "priority"
+    },
+    {
+      "query": "how to choose a niche for a blog",
+      "clicks": 260.0,
+      "impressions": 7714.0,
+      "pages": [
+        "https://example.com/blog/niche/"
+      ],
+      "position": 7.4,
+      "ctr": 0.0337,
+      "top_page": "https://example.com/blog/niche/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "8 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 8,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 7482.6,
+      "check": "priority"
+    },
+    {
+      "query": "how to do a content audit",
+      "clicks": 113.0,
+      "impressions": 7203.0,
+      "pages": [
+        "https://example.com/blog/content-audit/"
+      ],
+      "position": 15.8,
+      "ctr": 0.0157,
+      "top_page": "https://example.com/blog/content-audit/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 7131.0,
+      "check": "priority"
+    },
+    {
+      "query": "how to repurpose a webinar into blog posts",
+      "clicks": 135.0,
+      "impressions": 6618.0,
+      "pages": [
+        "https://example.com/blog/repurpose-webinar/"
+      ],
+      "position": 12.2,
+      "ctr": 0.0204,
+      "top_page": "https://example.com/blog/repurpose-webinar/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "8 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 8,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 6551.8,
+      "check": "priority"
+    },
+    {
+      "query": "how to get backlinks without outreach",
+      "clicks": 117.0,
+      "impressions": 6028.0,
+      "pages": [
+        "https://example.com/blog/backlinks/"
+      ],
+      "position": 12.8,
+      "ctr": 0.0194,
+      "top_page": "https://example.com/blog/backlinks/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5967.7,
+      "check": "priority"
+    },
+    {
+      "query": "how to write a content brief for freelance writers",
+      "clicks": 91.0,
+      "impressions": 5855.0,
+      "pages": [
+        "https://example.com/blog/content-brief/",
+        "https://example.com/templates/content-brief/"
+      ],
+      "position": 16.68,
+      "ctr": 0.0155,
+      "top_page": "https://example.com/blog/content-brief/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "9 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 9,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5796.4,
+      "check": "priority"
+    },
+    {
+      "query": "how to write meta descriptions that get clicks",
+      "clicks": 24.0,
+      "impressions": 1683.0,
+      "pages": [
+        "https://example.com/blog/meta-descriptions/"
+      ],
+      "position": 17.1,
+      "ctr": 0.0143,
+      "top_page": "https://example.com/blog/meta-descriptions/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "8 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 8,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1666.2,
+      "check": "validation"
+    },
+    {
+      "query": "how to start a podcast with no audience",
+      "clicks": 25.0,
+      "impressions": 1421.0,
+      "pages": [
+        "https://example.com/blog/start-podcast/"
+      ],
+      "position": 14.1,
+      "ctr": 0.0176,
+      "top_page": "https://example.com/blog/start-podcast/",
+      "score": 73,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "8 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 8,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1406.8,
+      "check": "validation"
+    },
+    {
+      "query": "why do podcasts need show notes",
+      "clicks": 56.0,
+      "impressions": 1692.0,
+      "pages": [
+        "https://example.com/blog/show-notes/"
+      ],
+      "position": 7.5,
+      "ctr": 0.0331,
+      "top_page": "https://example.com/blog/show-notes/",
+      "score": 68,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'why' (study rate 73.4%)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 40,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1649.7,
+      "check": "validation"
+    },
+    {
+      "query": "why is my blog traffic dropping",
+      "clicks": 22.0,
+      "impressions": 1336.0,
+      "pages": [
+        "https://example.com/blog/traffic-drop/"
+      ],
+      "position": 15.1,
+      "ctr": 0.0165,
+      "top_page": "https://example.com/blog/traffic-drop/",
+      "score": 68,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'why' (study rate 73.4%)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 40,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1322.6,
+      "check": "validation"
+    },
+    {
+      "query": "how to measure content roi",
+      "clicks": 186.0,
+      "impressions": 5290.0,
+      "pages": [
+        "https://example.com/blog/content-roi/"
+      ],
+      "position": 7.1,
+      "ctr": 0.0352,
+      "top_page": "https://example.com/blog/content-roi/",
+      "score": 63,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'how' (study rate 84.3%)",
+        "5 words"
+      ],
+      "signals": {
+        "first_word": 45,
+        "word_count": 18
+      },
+      "question": true,
+      "words": 5,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5131.3,
+      "check": "priority"
+    },
+    {
+      "query": "where to find guest post opportunities",
+      "clicks": 16.0,
+      "impressions": 1100.0,
+      "pages": [
+        "https://example.com/blog/guest-posts/"
+      ],
+      "position": 16.5,
+      "ctr": 0.0145,
+      "top_page": "https://example.com/blog/guest-posts/",
+      "score": 63,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'where' (study rate 65.5%)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 35,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1089.0,
+      "check": "validation"
+    },
+    {
+      "query": "what is topical authority in seo",
+      "clicks": 215.0,
+      "impressions": 7254.0,
+      "pages": [
+        "https://example.com/blog/topical-authority/"
+      ],
+      "position": 8.4,
+      "ctr": 0.0296,
+      "top_page": "https://example.com/blog/topical-authority/",
+      "score": 61,
+      "bucket": "High",
+      "label": "likely",
+      "evidence": [
+        "starts with 'what' (study rate 60.6%)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 33,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 7072.6,
+      "check": "priority"
+    },
+    {
+      "query": "when to update old blog posts",
+      "clicks": 710.0,
+      "impressions": 7105.0,
+      "pages": [
+        "https://example.com/blog/update-posts/"
+      ],
+      "position": 2.5,
+      "ctr": 0.0999,
+      "top_page": "https://example.com/blog/update-posts/",
+      "score": 56,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "question form (study rate 64.7% for question-form queries)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 28,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 6039.2,
+      "check": "priority"
+    },
+    {
+      "query": "should i use a content calendar",
+      "clicks": 722.0,
+      "impressions": 6649.0,
+      "pages": [
+        "https://example.com/blog/content-calendar/"
+      ],
+      "position": 2.3,
+      "ctr": 0.1086,
+      "top_page": "https://example.com/blog/content-calendar/",
+      "score": 56,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "question form (study rate 64.7% for question-form queries)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 28,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5651.6,
+      "check": "priority"
+    },
+    {
+      "query": "does word count matter for seo",
+      "clicks": 410.0,
+      "impressions": 3772.0,
+      "pages": [
+        "https://example.com/blog/word-count/"
+      ],
+      "position": 2.3,
+      "ctr": 0.1087,
+      "top_page": "https://example.com/blog/word-count/",
+      "score": 56,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "question form (study rate 64.7% for question-form queries)",
+        "6 words"
+      ],
+      "signals": {
+        "first_word": 28,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 3206.2,
+      "check": "validation"
+    },
+    {
+      "query": "where to publish articles online",
+      "clicks": 107.0,
+      "impressions": 5222.0,
+      "pages": [
+        "https://example.com/blog/publish-articles/"
+      ],
+      "position": 12.2,
+      "ctr": 0.0205,
+      "top_page": "https://example.com/blog/publish-articles/",
+      "score": 53,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'where' (study rate 65.5%)",
+        "5 words"
+      ],
+      "signals": {
+        "first_word": 35,
+        "word_count": 18
+      },
+      "question": true,
+      "words": 5,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5169.8,
+      "check": "priority"
+    },
+    {
+      "query": "who is the target audience for a blog",
+      "clicks": 226.0,
+      "impressions": 2622.0,
+      "pages": [
+        "https://example.com/blog/audience/"
+      ],
+      "position": 2.9,
+      "ctr": 0.0862,
+      "top_page": "https://example.com/blog/audience/",
+      "score": 53,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'who' (study rate 47.9%)",
+        "8 words"
+      ],
+      "signals": {
+        "first_word": 25,
+        "word_count": 28
+      },
+      "question": true,
+      "words": 8,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 2359.8,
+      "check": "validation"
+    },
+    {
+      "query": "what is a content brief",
+      "clicks": 476.0,
+      "impressions": 4567.0,
+      "pages": [
+        "https://example.com/blog/content-brief/",
+        "https://example.com/templates/content-brief/"
+      ],
+      "position": 3.46,
+      "ctr": 0.1042,
+      "top_page": "https://example.com/blog/content-brief/",
+      "score": 51,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'what' (study rate 60.6%)",
+        "5 words"
+      ],
+      "signals": {
+        "first_word": 33,
+        "word_count": 18
+      },
+      "question": true,
+      "words": 5,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4110.3,
+      "check": "priority"
+    },
+    {
+      "query": "why use internal links",
+      "clicks": 733.0,
+      "impressions": 7624.0,
+      "pages": [
+        "https://example.com/blog/internal-links/"
+      ],
+      "position": 2.6,
+      "ctr": 0.0961,
+      "top_page": "https://example.com/blog/internal-links/",
+      "score": 50,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'why' (study rate 73.4%)",
+        "4 words"
+      ],
+      "signals": {
+        "first_word": 40,
+        "word_count": 10
+      },
+      "question": true,
+      "words": 4,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 6861.6,
+      "check": "priority"
+    },
+    {
+      "query": "can ai write blog posts",
+      "clicks": 31.0,
+      "impressions": 2178.0,
+      "pages": [
+        "https://example.com/blog/ai-writing/"
+      ],
+      "position": 17.1,
+      "ctr": 0.0142,
+      "top_page": "https://example.com/blog/ai-writing/",
+      "score": 46,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "question form (study rate 64.7% for question-form queries)",
+        "5 words"
+      ],
+      "signals": {
+        "first_word": 28,
+        "word_count": 18
+      },
+      "question": true,
+      "words": 5,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 2156.2,
+      "check": "validation"
+    },
+    {
+      "query": "is content marketing worth it",
+      "clicks": 26.0,
+      "impressions": 1163.0,
+      "pages": [
+        "https://example.com/blog/worth-it/"
+      ],
+      "position": 11.0,
+      "ctr": 0.0224,
+      "top_page": "https://example.com/blog/worth-it/",
+      "score": 46,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "question form (study rate 64.7% for question-form queries)",
+        "5 words"
+      ],
+      "signals": {
+        "first_word": 28,
+        "word_count": 18
+      },
+      "question": true,
+      "words": 5,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1151.4,
+      "check": "validation"
+    },
+    {
+      "query": "what are pillar pages",
+      "clicks": 130.0,
+      "impressions": 5887.0,
+      "pages": [
+        "https://example.com/blog/pillar-pages/"
+      ],
+      "position": 11.3,
+      "ctr": 0.0221,
+      "top_page": "https://example.com/blog/pillar-pages/",
+      "score": 43,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'what' (study rate 60.6%)",
+        "4 words"
+      ],
+      "signals": {
+        "first_word": 33,
+        "word_count": 10
+      },
+      "question": true,
+      "words": 4,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5828.1,
+      "check": "priority"
+    },
+    {
+      "query": "what is content pruning",
+      "clicks": 73.0,
+      "impressions": 4702.0,
+      "pages": [
+        "https://example.com/blog/pruning/"
+      ],
+      "position": 16.1,
+      "ctr": 0.0155,
+      "top_page": "https://example.com/blog/pruning/",
+      "score": 43,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'what' (study rate 60.6%)",
+        "4 words"
+      ],
+      "signals": {
+        "first_word": 33,
+        "word_count": 10
+      },
+      "question": true,
+      "words": 4,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4655.0,
+      "check": "priority"
+    },
+    {
+      "query": "who owns a podcast feed",
+      "clicks": 341.0,
+      "impressions": 4093.0,
+      "pages": [
+        "https://example.com/blog/podcast-feed/"
+      ],
+      "position": 3.0,
+      "ctr": 0.0833,
+      "top_page": "https://example.com/blog/podcast-feed/",
+      "score": 43,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'who' (study rate 47.9%)",
+        "5 words"
+      ],
+      "signals": {
+        "first_word": 25,
+        "word_count": 18
+      },
+      "question": true,
+      "words": 5,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 3683.7,
+      "check": "validation"
+    },
+    {
+      "query": "what is evergreen content",
+      "clicks": 121.0,
+      "impressions": 1214.0,
+      "pages": [
+        "https://example.com/blog/evergreen/"
+      ],
+      "position": 2.5,
+      "ctr": 0.0997,
+      "top_page": "https://example.com/blog/evergreen/",
+      "score": 43,
+      "bucket": "Medium",
+      "label": "likely",
+      "evidence": [
+        "starts with 'what' (study rate 60.6%)",
+        "4 words"
+      ],
+      "signals": {
+        "first_word": 33,
+        "word_count": 10
+      },
+      "question": true,
+      "words": 4,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1031.9,
+      "check": null
+    },
+    {
+      "query": "knitting blog ideas for beginners",
+      "clicks": 53.0,
+      "impressions": 2068.0,
+      "pages": [
+        "https://example.com/blog/hobby-ideas/"
+      ],
+      "position": 9.6,
+      "ctr": 0.0256,
+      "top_page": "https://example.com/blog/hobby-ideas/",
+      "score": 28,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "5 words",
+        "topic guessed from keywords: hobbies (+10, weak)"
+      ],
+      "signals": {
+        "word_count": 18,
+        "topic": 10
+      },
+      "question": false,
+      "words": 5,
+      "intent": "informational",
+      "topic": "hobbies",
+      "topic_source": "keywords",
+      "topic_weak": true,
+      "traffic_at_stake": 2030.8,
+      "check": null
+    },
+    {
+      "query": "webinar software comparison for marketing teams",
+      "clicks": 143.0,
+      "impressions": 5296.0,
+      "pages": [
+        "https://example.com/guides/webinar-software/"
+      ],
+      "position": 9.2,
+      "ctr": 0.027,
+      "top_page": "https://example.com/guides/webinar-software/",
+      "score": 22,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "6 words, not a question (study rate 38.7% for 6+ word non-questions)"
+      ],
+      "signals": {
+        "word_count": 22
+      },
+      "question": false,
+      "words": 6,
+      "intent": "commercial",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5190.1,
+      "check": null
+    },
+    {
+      "query": "keyword research process step by step guide",
+      "clicks": 124.0,
+      "impressions": 5069.0,
+      "pages": [
+        "https://example.com/blog/keyword-research/"
+      ],
+      "position": 10.2,
+      "ctr": 0.0245,
+      "top_page": "https://example.com/blog/keyword-research/",
+      "score": 22,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "7 words, not a question (study rate 38.7% for 6+ word non-questions)"
+      ],
+      "signals": {
+        "word_count": 22
+      },
+      "question": false,
+      "words": 7,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4977.8,
+      "check": null
+    },
+    {
+      "query": "newsletter ideas for b2b saas companies",
+      "clicks": 105.0,
+      "impressions": 4867.0,
+      "pages": [
+        "https://example.com/blog/newsletter-ideas/"
+      ],
+      "position": 11.5,
+      "ctr": 0.0216,
+      "top_page": "https://example.com/blog/newsletter-ideas/",
+      "score": 22,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "6 words, not a question (study rate 38.7% for 6+ word non-questions)"
+      ],
+      "signals": {
+        "word_count": 22
+      },
+      "question": false,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4818.3,
+      "check": "validation"
+    },
+    {
+      "query": "blog post outline example for beginners",
+      "clicks": 72.0,
+      "impressions": 4220.0,
+      "pages": [
+        "https://example.com/blog/outline/"
+      ],
+      "position": 14.6,
+      "ctr": 0.0171,
+      "top_page": "https://example.com/blog/outline/",
+      "score": 22,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "6 words, not a question (study rate 38.7% for 6+ word non-questions)"
+      ],
+      "signals": {
+        "word_count": 22
+      },
+      "question": false,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4177.8,
+      "check": "validation"
+    },
+    {
+      "query": "content calendar template for small teams",
+      "clicks": 60.0,
+      "impressions": 2513.0,
+      "pages": [
+        "https://example.com/templates/content-calendar/"
+      ],
+      "position": 10.4,
+      "ctr": 0.0239,
+      "top_page": "https://example.com/templates/content-calendar/",
+      "score": 22,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "6 words, not a question (study rate 38.7% for 6+ word non-questions)"
+      ],
+      "signals": {
+        "word_count": 22
+      },
+      "question": false,
+      "words": 6,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 2467.8,
+      "check": null
+    },
+    {
+      "query": "tax deductions for freelance writers",
+      "clicks": 65.0,
+      "impressions": 3725.0,
+      "pages": [
+        "https://example.com/blog/freelance-tax/"
+      ],
+      "position": 14.2,
+      "ctr": 0.0174,
+      "top_page": "https://example.com/blog/freelance-tax/",
+      "score": 10,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "5 words",
+        "topic guessed from keywords: law (-8, weak)"
+      ],
+      "signals": {
+        "word_count": 18,
+        "topic": -8
+      },
+      "question": false,
+      "words": 5,
+      "intent": "informational",
+      "topic": "law",
+      "topic_source": "keywords",
+      "topic_weak": true,
+      "traffic_at_stake": 3687.8,
+      "check": null
+    },
+    {
+      "query": "best podcast hosting platforms",
+      "clicks": 27.0,
+      "impressions": 1178.0,
+      "pages": [
+        "https://example.com/guides/podcast-hosting/"
+      ],
+      "position": 10.8,
+      "ctr": 0.0229,
+      "top_page": "https://example.com/guides/podcast-hosting/",
+      "score": 10,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "4 words"
+      ],
+      "signals": {
+        "word_count": 10
+      },
+      "question": false,
+      "words": 4,
+      "intent": "commercial",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 1166.2,
+      "check": null
+    },
+    {
+      "query": "blog post outline",
+      "clicks": 252.0,
+      "impressions": 7574.0,
+      "pages": [
+        "https://example.com/blog/outline/"
+      ],
+      "position": 7.5,
+      "ctr": 0.0333,
+      "top_page": "https://example.com/blog/outline/",
+      "score": 5,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "3 words"
+      ],
+      "signals": {
+        "word_count": 5
+      },
+      "question": false,
+      "words": 3,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 7384.6,
+      "check": null
+    },
+    {
+      "query": "seo writing tips",
+      "clicks": 300.0,
+      "impressions": 7451.0,
+      "pages": [
+        "https://example.com/blog/seo-writing/"
+      ],
+      "position": 6.2,
+      "ctr": 0.0403,
+      "top_page": "https://example.com/blog/seo-writing/",
+      "score": 5,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "3 words"
+      ],
+      "signals": {
+        "word_count": 5
+      },
+      "question": false,
+      "words": 3,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 7153.0,
+      "check": null
+    },
+    {
+      "query": "case study template",
+      "clicks": 767.0,
+      "impressions": 5835.0,
+      "pages": [
+        "https://example.com/templates/case-study/"
+      ],
+      "position": 1.9,
+      "ctr": 0.1314,
+      "top_page": "https://example.com/templates/case-study/",
+      "score": 5,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "3 words"
+      ],
+      "signals": {
+        "word_count": 5
+      },
+      "question": false,
+      "words": 3,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4959.8,
+      "check": null
+    },
+    {
+      "query": "content audit checklist",
+      "clicks": 89.0,
+      "impressions": 4711.0,
+      "pages": [
+        "https://example.com/blog/content-audit/"
+      ],
+      "position": 13.2,
+      "ctr": 0.0189,
+      "top_page": "https://example.com/blog/content-audit/",
+      "score": 5,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "3 words"
+      ],
+      "signals": {
+        "word_count": 5
+      },
+      "question": false,
+      "words": 3,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 4663.9,
+      "check": "validation"
+    },
+    {
+      "query": "podcast hosting pricing",
+      "clicks": 90.0,
+      "impressions": 3524.0,
+      "pages": [
+        "https://example.com/guides/podcast-hosting/"
+      ],
+      "position": 9.7,
+      "ctr": 0.0255,
+      "top_page": "https://example.com/guides/podcast-hosting/",
+      "score": 5,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "3 words"
+      ],
+      "signals": {
+        "word_count": 5
+      },
+      "question": false,
+      "words": 3,
+      "intent": "transactional",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 3460.6,
+      "check": null
+    },
+    {
+      "query": "content brief template",
+      "clicks": 92.0,
+      "impressions": 2331.0,
+      "pages": [
+        "https://example.com/templates/content-brief/"
+      ],
+      "position": 6.3,
+      "ctr": 0.0395,
+      "top_page": "https://example.com/templates/content-brief/",
+      "score": 5,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "3 words"
+      ],
+      "signals": {
+        "word_count": 5
+      },
+      "question": false,
+      "words": 3,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 2237.8,
+      "check": null
+    },
+    {
+      "query": "seo",
+      "clicks": 243.0,
+      "impressions": 3111.0,
+      "pages": [
+        "https://example.com/blog/seo-basics/"
+      ],
+      "position": 3.2,
+      "ctr": 0.0781,
+      "top_page": "https://example.com/blog/seo-basics/",
+      "score": 4,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "1 word"
+      ],
+      "signals": {
+        "word_count": 4
+      },
+      "question": false,
+      "words": 1,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 2799.9,
+      "check": "validation"
+    },
+    {
+      "query": "webinar software",
+      "clicks": 257.0,
+      "impressions": 8861.0,
+      "pages": [
+        "https://example.com/guides/webinar-software/"
+      ],
+      "position": 8.6,
+      "ctr": 0.029,
+      "top_page": "https://example.com/guides/webinar-software/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 8683.8,
+      "check": null
+    },
+    {
+      "query": "content repurposing",
+      "clicks": 100.0,
+      "impressions": 6470.0,
+      "pages": [
+        "https://example.com/blog/repurpose-webinar/"
+      ],
+      "position": 16.1,
+      "ctr": 0.0155,
+      "top_page": "https://example.com/blog/repurpose-webinar/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 6405.3,
+      "check": null
+    },
+    {
+      "query": "ghostwriting rates",
+      "clicks": 92.0,
+      "impressions": 6383.0,
+      "pages": [
+        "https://example.com/blog/ghostwriting/"
+      ],
+      "position": 17.3,
+      "ctr": 0.0144,
+      "top_page": "https://example.com/blog/ghostwriting/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 6319.2,
+      "check": null
+    },
+    {
+      "query": "newsletter ideas",
+      "clicks": 106.0,
+      "impressions": 5777.0,
+      "pages": [
+        "https://example.com/blog/newsletter-ideas/"
+      ],
+      "position": 13.5,
+      "ctr": 0.0183,
+      "top_page": "https://example.com/blog/newsletter-ideas/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5719.2,
+      "check": "validation"
+    },
+    {
+      "query": "editorial calendar",
+      "clicks": 121.0,
+      "impressions": 5204.0,
+      "pages": [
+        "https://example.com/templates/content-calendar/"
+      ],
+      "position": 10.7,
+      "ctr": 0.0233,
+      "top_page": "https://example.com/templates/content-calendar/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 5152.0,
+      "check": null
+    },
+    {
+      "query": "keyword research",
+      "clicks": 357.0,
+      "impressions": 4149.0,
+      "pages": [
+        "https://example.com/blog/keyword-research/"
+      ],
+      "position": 2.9,
+      "ctr": 0.086,
+      "top_page": "https://example.com/blog/keyword-research/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 3734.1,
+      "check": null
+    },
+    {
+      "query": "podcast hosting",
+      "clicks": 106.0,
+      "impressions": 3228.0,
+      "pages": [
+        "https://example.com/guides/podcast-hosting/"
+      ],
+      "position": 7.6,
+      "ctr": 0.0328,
+      "top_page": "https://example.com/guides/podcast-hosting/",
+      "score": 0,
+      "bucket": "Low",
+      "label": "likely",
+      "evidence": [
+        "2 words"
+      ],
+      "signals": {
+        "word_count": 0
+      },
+      "question": false,
+      "words": 2,
+      "intent": "informational",
+      "topic": null,
+      "topic_source": null,
+      "topic_weak": false,
+      "traffic_at_stake": 3147.3,
+      "check": null
+    }
+  ],
+  "dropped": {
+    "branded": [
+      {
+        "query": "zentrofy login",
+        "term": "zentrofy",
+        "impressions": 1349.0
+      },
+      {
+        "query": "zentrofy review",
+        "term": "zentrofy",
+        "impressions": 7000.0
+      },
+      {
+        "query": "Zentro Fy pricing",
+        "term": "zentrofy",
+        "impressions": 5754.0
+      },
+      {
+        "query": "zentrofy.com",
+        "term": "zentrofy",
+        "impressions": 8161.0
+      }
+    ],
+    "tiny": [
+      {
+        "query": "rare long tail question about content pruning",
+        "impressions": 52.0
+      },
+      {
+        "query": "tiny query one",
+        "impressions": 60.0
+      },
+      {
+        "query": "tiny query two words",
+        "impressions": 33.0
+      }
+    ]
+  },
+  "check_list": [
+    "how long should a blog post be",
+    "how to choose a niche for a blog",
+    "how to do a content audit",
+    "what is topical authority in seo",
+    "why use internal links",
+    "how to repurpose a webinar into blog posts",
+    "when to update old blog posts",
+    "how to get backlinks without outreach",
+    "what are pillar pages",
+    "how to write a content brief for freelance writers",
+    "should i use a content calendar",
+    "where to publish articles online",
+    "how to measure content roi",
+    "what is content pruning",
+    "what is a content brief",
+    "how to write meta descriptions that get clicks",
+    "is content marketing worth it",
+    "content audit checklist",
+    "how to start a podcast with no audience",
+    "who owns a podcast feed",
+    "blog post outline example for beginners",
+    "why do podcasts need show notes",
+    "can ai write blog posts",
+    "seo",
+    "why is my blog traffic dropping",
+    "who is the target audience for a blog",
+    "newsletter ideas",
+    "where to find guest post opportunities",
+    "does word count matter for seo",
+    "newsletter ideas for b2b saas companies"
+  ],
+  "validation_sample_size": 15,
+  "buckets_tested": true,
+  "estimated_cost_usd": 0.12,
+  "caveats": [
+    "Wording and length figures come from one study of trending queries (spring 2026); trending searches skew towards news and questions, so treat the buckets as a ranking, not a forecast.",
+    "Topic effects come from a single study and are applied as weak nudges only.",
+    "Search intent (informational, commercial and so on) is shown as a label; no verified study gives it a measurable effect, so it does not change the score."
+  ],
+  "warnings": [],
+  "notes": [
+    "No topics file given: topics guessed from keywords (weak). The agent should assign topics and re-run with --topics."
+  ]
+}

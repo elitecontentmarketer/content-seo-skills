@@ -1,0 +1,40 @@
+{
+ "search_metadata": {
+  "id": "synthetic",
+  "status": "Success",
+  "created_at": "2026-12-02 09:20:00 UTC"
+ },
+ "search_parameters": {
+  "engine": "google",
+  "q": "why do podcasts need show notes",
+  "gl": "us",
+  "hl": "en",
+  "device": "desktop"
+ },
+ "organic_results": [
+  {
+   "position": 1,
+   "link": "https://example.com/blog/show-notes/"
+  },
+  {
+   "position": 2,
+   "link": "https://site2.example.org/a/"
+  }
+ ],
+ "ai_overview": {
+  "text_blocks": [
+   {
+    "type": "paragraph",
+    "snippet": "Show notes help ..."
+   }
+  ],
+  "references": [
+   {
+    "title": "Show notes",
+    "link": "https://example.com/blog/show-notes/",
+    "source": "Example",
+    "index": 0
+   }
+  ]
+ }
+}

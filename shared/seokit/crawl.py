@@ -95,8 +95,10 @@ def sitemap_urls(fetcher: Fetcher, start: str, limit: int = 5000) -> list:
 
 def crawl(start: str, max_pages: int = DEFAULT_MAX_PAGES, use_sitemap: bool = True,
           fetcher: Fetcher | None = None, include: str | None = None, exclude: str | None = None,
-          progress: bool = True) -> CrawlResult:
-    """Crawl one site. include/exclude are regexes matched against the URL path."""
+          progress: bool = True, seeds: list | None = None) -> CrawlResult:
+    """Crawl one site. include/exclude are regexes matched against the URL path. `seeds` are URLs
+    fetched first (e.g. the pages with most Search Console impressions), so a capped crawl spends
+    its budget on the pages that matter."""
     fetcher = fetcher or Fetcher()
     start = normalize_url(start)
     res = CrawlResult(start=start)
@@ -115,6 +117,14 @@ def crawl(start: str, max_pages: int = DEFAULT_MAX_PAGES, use_sitemap: bool = Tr
 
     queue: deque = deque([(start, 0)])
     queued = {start}
+    for u in seeds or []:
+        try:
+            k = normalize_url(u)
+        except FetchError:
+            continue
+        if k not in queued and wanted(k):
+            queue.append((k, 1))
+            queued.add(k)
     if use_sitemap:
         for u in sitemap_urls(fetcher, start):
             k = _key(u)
@@ -129,6 +139,15 @@ def crawl(start: str, max_pages: int = DEFAULT_MAX_PAGES, use_sitemap: bool = Tr
             res.skipped_cap = len(queue) + 1
             break
         if not fetcher.allowed(url):
+            origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(url))
+            st = fetcher.robots_status.get(origin)
+            if st == "error" or (isinstance(st, int) and st >= 500):
+                try:
+                    fetcher.get(url)   # raises the plain reason (site unreachable / server error)
+                except FetchError as e:
+                    res.statuses[url] = f"error: {e}"
+                fetched += 1
+                continue
             res.blocked.append(url)
             continue
         try:
@@ -151,9 +170,9 @@ def crawl(start: str, max_pages: int = DEFAULT_MAX_PAGES, use_sitemap: bool = Tr
         if r.status != 200 or not r.is_html:
             continue
         page = parse_html(r.text(), final)
-        page.status = r.status  # type: ignore[attr-defined]
+        page.status, page.headers = r.status, r.headers
         res.pages.append(page)
-        nofollow = "nofollow" in page.meta_robots
+        nofollow = "nofollow" in page.meta_robots or "nofollow" in page.x_robots_tag
         if nofollow:
             continue
         for link in page.internal_links():
@@ -173,5 +192,5 @@ def fetch_page(url: str, fetcher: Fetcher | None = None) -> Page:
     if not r.is_html:
         raise FetchError(f"{url} is not an HTML page ({r.content_type or 'unknown type'})")
     page = parse_html(r.text(), _key(r.url))
-    page.status = r.status  # type: ignore[attr-defined]
+    page.status, page.headers = r.status, r.headers
     return page

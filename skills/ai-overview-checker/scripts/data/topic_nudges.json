@@ -1,0 +1,13 @@
+{
+  "_note": "Weak topic nudges (rules.md rule 9). The agent should assign topics by judgment in topic_overrides.json; these keyword lists are only a fallback.",
+  "nudges": {"hobbies": 10, "science": 8, "health": 4, "sports": -8, "law": -8, "politics": -10, "beauty": -12},
+  "keywords": {
+    "hobbies": ["recipe", "garden", "gardening", "knit", "knitting", "crochet", "fishing", "camping", "hiking", "woodworking", "baking", "craft", "crafts", "photography", "guitar", "chess", "board game", "aquarium", "birdwatching"],
+    "science": ["physics", "chemistry", "biology", "planet", "atom", "molecule", "climate", "astronomy", "evolution", "photosynthesis", "dna", "gravity"],
+    "health": ["symptom", "symptoms", "disease", "diet", "calories", "vitamin", "pain", "sleep", "anxiety", "workout", "blood pressure", "protein"],
+    "sports": ["nfl", "nba", "fifa", "football", "soccer", "basketball", "baseball", "tennis", "cricket", "golf", "score", "playoffs", "league"],
+    "law": ["law", "legal", "lawyer", "court", "visa", "tax", "taxes", "irs", "government", "regulation", "lawsuit", "license", "permit"],
+    "politics": ["election", "senator", "congress", "president", "parliament", "vote", "voting", "democrat", "republican", "campaign"],
+    "beauty": ["makeup", "skincare", "lipstick", "hairstyle", "mascara", "foundation shade", "nail", "fashion", "outfit", "dress"]
+  }
+}

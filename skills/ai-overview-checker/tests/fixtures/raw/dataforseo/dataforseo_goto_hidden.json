@@ -1,0 +1,53 @@
+{
+ "status_code": 20000,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "data": {
+    "keyword": "how to write a content brief",
+    "location_code": 2840,
+    "language_code": "en",
+    "device": "desktop",
+    "load_async_ai_overview": true
+   },
+   "result": [
+    {
+     "keyword": "how to write a content brief",
+     "datetime": "2026-12-03 10:00:00 +00:00",
+     "items": [
+      {
+       "type": "ai_overview",
+       "markdown": "An answer.",
+       "items": [],
+       "references": [
+        {
+         "type": "ai_overview_reference",
+         "source": "Other Blog",
+         "domain": "google.com",
+         "url": "https://google.com/goto?url=CAESabc1",
+         "title": "Other guide"
+        },
+        {
+         "type": "ai_overview_reference",
+         "source": "YouTube",
+         "domain": "youtube.com",
+         "url": "https://www.youtube.com/watch?v=x",
+         "title": "Video"
+        }
+       ]
+      },
+      {
+       "type": "organic",
+       "rank_group": 3,
+       "domain": "google.com",
+       "url": "https://google.com/goto?url=CAESabc9",
+       "title": "Unrelated",
+       "breadcrumb": "https://www.other.com \u203a a"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

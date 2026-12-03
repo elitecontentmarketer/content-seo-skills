@@ -1,5 +1,5 @@
-"""PageSpeed Insights v5. Works without a key at low volume; set PAGESPEED_API_KEY in a local .env
-for bulk runs (the key is free from Google Cloud and only raises the quota)."""
+"""PageSpeed Insights v5. Works without a key at low volume; put PAGESPEED_API_KEY in a local,
+git-ignored .env for bulk runs (a Google Cloud key only raises the quota)."""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+from .env import load_env
 
 ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
 
@@ -18,7 +20,9 @@ class PageSpeedError(Exception):
 
 def run(url: str, strategy: str = "mobile", categories=("performance", "seo"), key: str | None = None,
         timeout: float = 90.0, retries: int = 2) -> dict:
-    key = key if key is not None else os.environ.get("PAGESPEED_API_KEY", "")
+    if key is None:
+        load_env()
+        key = os.environ.get("PAGESPEED_API_KEY", "")
     params = [("url", url), ("strategy", strategy)] + [("category", c) for c in categories]
     if key:
         params.append(("key", key))
@@ -32,8 +36,8 @@ def run(url: str, strategy: str = "mobile", categories=("performance", "seo"), k
                 time.sleep(10 * (attempt + 1))
                 continue
             if e.code == 429:
-                raise PageSpeedError("PageSpeed's free quota without a key is used up. Wait a minute, or add a free "
-                                     "PAGESPEED_API_KEY to your local .env.") from None
+                raise PageSpeedError("PageSpeed's no-key quota is used up. Wait a minute, or put a PAGESPEED_API_KEY "
+                                     "in your local .env to raise the limit.") from None
             raise PageSpeedError(f"PageSpeed returned HTTP {e.code} for {url}") from None
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt < retries:

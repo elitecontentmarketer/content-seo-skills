@@ -1,0 +1,3 @@
+query,page,clicks,impressions,ctr,position
+podcast hosting guide,https://www.example.com/good,10,600,0.016,4.0
+podcast hosting guide,http://example.com/good/?utm_source=x,5,400,0.012,5.0

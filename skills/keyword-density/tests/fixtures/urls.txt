@@ -1,0 +1,3 @@
+# one URL per line
+https://example.com/crm-tools/
+https://example.com/email-tools/

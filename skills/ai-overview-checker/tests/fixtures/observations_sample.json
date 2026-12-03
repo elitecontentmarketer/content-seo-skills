@@ -1,0 +1,181 @@
+{
+  "provider": "dataforseo",
+  "site": "example.com",
+  "checked_on": "2026-12-03",
+  "counts": {
+    "present": 2,
+    "absent": 1,
+    "unknown": 2,
+    "checked": 5,
+    "cited": 1,
+    "domain_cited_other_page": 1,
+    "stale": 0
+  },
+  "observations": [
+    {
+      "query": "how to do a content audit",
+      "status": "unknown",
+      "label": "unknown",
+      "evidence": [
+        "unknown on 2026-12-02, us, en, desktop",
+        "the request echo does not show load_async_ai_overview=true, so a missing overview proves nothing"
+      ],
+      "conditions": {
+        "country": "us",
+        "location_code": 2840,
+        "language": "en",
+        "device": "desktop",
+        "checked_at": "2026-12-02",
+        "stale": false
+      },
+      "cited": [],
+      "user_citation": "n/a",
+      "user_page_cited": null,
+      "user_rank": null,
+      "cited_outside_top10": false,
+      "citation_wording": null,
+      "bucket": "High",
+      "check": "priority"
+    },
+    {
+      "query": "why use internal links",
+      "status": "absent",
+      "label": "observed",
+      "evidence": [
+        "absent on 2026-12-02, us, en, desktop"
+      ],
+      "conditions": {
+        "country": "us",
+        "location_code": 2840,
+        "language": "en",
+        "device": "desktop",
+        "checked_at": "2026-12-02",
+        "stale": false
+      },
+      "cited": [],
+      "user_citation": "n/a",
+      "user_page_cited": null,
+      "user_rank": null,
+      "cited_outside_top10": false,
+      "citation_wording": null,
+      "bucket": "Medium",
+      "check": "priority"
+    },
+    {
+      "query": "how to write a content brief for freelance writers",
+      "status": "present",
+      "label": "observed",
+      "evidence": [
+        "present on 2026-12-02, us, en, desktop"
+      ],
+      "conditions": {
+        "country": "us",
+        "location_code": 2840,
+        "language": "en",
+        "device": "desktop",
+        "checked_at": "2026-12-02",
+        "stale": false
+      },
+      "cited": [
+        {
+          "url": "https://site3.example.org/post/",
+          "domain": "site3.example.org",
+          "normalised": "site3.example.org/post"
+        },
+        {
+          "url": "https://example.com/blog/other-page/",
+          "domain": "example.com",
+          "normalised": "example.com/blog/other-page"
+        }
+      ],
+      "user_citation": "domain_cited_other_page",
+      "user_page_cited": "https://example.com/blog/other-page/",
+      "user_rank": null,
+      "cited_outside_top10": false,
+      "citation_wording": null,
+      "bucket": "High",
+      "check": "priority"
+    },
+    {
+      "query": "how to repurpose a webinar into blog posts",
+      "status": "unknown",
+      "label": "unknown",
+      "evidence": [
+        "unknown on unknown date, us, en, desktop",
+        "API error 40501: Invalid Field: 'keyword'."
+      ],
+      "conditions": {
+        "country": "us",
+        "location_code": 2840,
+        "language": "en",
+        "device": "desktop",
+        "checked_at": null,
+        "stale": false
+      },
+      "cited": [],
+      "user_citation": "n/a",
+      "user_page_cited": null,
+      "user_rank": null,
+      "cited_outside_top10": false,
+      "citation_wording": null,
+      "bucket": "High",
+      "check": "priority"
+    },
+    {
+      "query": "what is a content brief",
+      "status": "present",
+      "label": "observed",
+      "evidence": [
+        "present on 2026-12-02, us, en, desktop"
+      ],
+      "conditions": {
+        "country": "us",
+        "location_code": 2840,
+        "language": "en",
+        "device": "desktop",
+        "checked_at": "2026-12-02",
+        "stale": false
+      },
+      "cited": [
+        {
+          "url": "https://site3.example.org/post/",
+          "domain": "site3.example.org",
+          "normalised": "site3.example.org/post"
+        },
+        {
+          "url": "https://www.example.com/blog/content-brief/#section",
+          "domain": "example.com",
+          "normalised": "example.com/blog/content-brief"
+        }
+      ],
+      "user_citation": "cited",
+      "user_page_cited": "https://example.com/blog/content-brief/",
+      "user_rank": 14,
+      "cited_outside_top10": true,
+      "citation_wording": "cited, ranking 14",
+      "bucket": "Medium",
+      "check": "priority"
+    }
+  ],
+  "validation": {
+    "High": {
+      "present": 0,
+      "checked": 0,
+      "verdict": "too few to judge"
+    },
+    "Medium": {
+      "present": 0,
+      "checked": 0,
+      "verdict": "too few to judge"
+    },
+    "Low": {
+      "present": 0,
+      "checked": 0,
+      "verdict": "too few to judge"
+    }
+  },
+  "notes": [
+    "A 'no overview' result means only that none was seen in that check, at that place, language and device; it is not proof of none.",
+    "Being cited while ranking outside the top 10 is common and is not a problem."
+  ]
+}

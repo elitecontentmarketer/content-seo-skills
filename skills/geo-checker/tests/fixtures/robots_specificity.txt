@@ -1,0 +1,10 @@
+# first-match and longest-match disagree on /shop/sale/
+User-agent: *
+Disallow: /shop/
+Allow: /shop/sale/
+Disallow: /*.pdf$
+Disallow: /tmp
+
+User-agent: oai-searchbot
+Disallow: /drafts/
+Allow: /drafts/public

@@ -1,0 +1,134 @@
+{
+  "cells": [
+    {
+      "subquery_id": "t1-s1",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "missing",
+      "evidence": null,
+      "fix": {
+        "page": "https://example.com/podcast-transcription/",
+        "suggested_heading": "What it costs per episode",
+        "answer_in_one_line": "[your current price range per episode]",
+        "first_hand_material": "your own plan screenshots"
+      }
+    },
+    {
+      "subquery_id": "t1-s2",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "partial",
+      "evidence": {
+        "page": "https://example.com/podcast-transcription/",
+        "heading": "Does it handle two speakers?",
+        "excerpt": "Yes, it labels two speakers."
+      },
+      "fix": {
+        "page": "https://example.com/podcast-transcription/",
+        "suggested_heading": "Does it handle two speakers?",
+        "answer_in_one_line": "Yes, with labels, but crosstalk trips it up.",
+        "first_hand_material": "a test on one of your two-person recordings"
+      }
+    },
+    {
+      "subquery_id": "t1-s3",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "missing",
+      "evidence": null,
+      "fix": {
+        "page": "https://example.com/podcast-transcription/",
+        "suggested_heading": "Transcription for court hearings",
+        "answer_in_one_line": "",
+        "first_hand_material": "skip"
+      }
+    },
+    {
+      "subquery_id": "t1-s4",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "missing",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "subquery_id": "t1-s5",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "missing",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "subquery_id": "t1-s6",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "missing",
+      "evidence": null,
+      "fix": {
+        "page": "https://example.com/podcast-transcription/",
+        "suggested_heading": "Speaker labels",
+        "answer_in_one_line": "Most tools label speakers automatically.",
+        "first_hand_material": "a screenshot of a labelled transcript"
+      }
+    },
+    {
+      "subquery_id": "t1-s7",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "missing",
+      "evidence": null,
+      "fix": {
+        "page": "https://example.com/podcast-transcription/",
+        "suggested_heading": "How accurate is speaker identification?",
+        "answer_in_one_line": "Good with two clear voices, weaker with more.",
+        "first_hand_material": "your accuracy notes"
+      }
+    },
+    {
+      "subquery_id": "t1-s8",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "answered",
+      "evidence": {
+        "page": "https://example.com/podcast-transcription/",
+        "heading": "What is podcast transcription software?",
+        "excerpt": "Podcast transcription software is a tool that turns recorded podcast audio into written text."
+      },
+      "fix": null
+    },
+    {
+      "subquery_id": "t1-s9",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "answered",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "subquery_id": "t2-s1",
+      "page": "https://example.com/podcast-transcription/",
+      "status": "answered",
+      "evidence": {
+        "page": "https://example.com/podcast-transcription/",
+        "heading": "How to transcribe a podcast episode",
+        "excerpt": "Export the final episode as an MP3 file. Upload the file to the transcription software."
+      },
+      "fix": null
+    },
+    {
+      "subquery_id": "t2-s1",
+      "page": "https://example.com/best-transcription/",
+      "status": "cannot_judge",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "subquery_id": "t3-s1",
+      "page": "https://example.com/podcast-transcription-guide/",
+      "status": "partial",
+      "evidence": {
+        "page": "https://example.com/podcast-transcription-guide/",
+        "heading": "What is podcast transcription",
+        "excerpt": "Podcast transcription is the process of turning a podcast episode into text."
+      },
+      "fix": {
+        "page": "https://example.com/podcast-transcription-guide/",
+        "suggested_heading": "What does podcast transcription mean?",
+        "answer_in_one_line": "It means turning an episode into text.",
+        "first_hand_material": "skip"
+      }
+    }
+  ]
+}

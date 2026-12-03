@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /private-all/
+
+User-agent: Googlebot
+Disallow: /blocked/
+Disallow: /gbot/

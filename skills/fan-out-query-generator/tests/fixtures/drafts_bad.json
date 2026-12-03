@@ -1,0 +1,94 @@
+{
+  "targets": [
+    {
+      "query": "what is podcast transcription",
+      "subqueries": [
+        {
+          "text": "podcast transcription faq",
+          "type": "faq"
+        },
+        {
+          "text": "podcast transcription prices",
+          "type": "pricing"
+        },
+        {
+          "text": "how much does podcast transcription cost",
+          "type": "implicit need"
+        },
+        {
+          "text": "otter vs descript",
+          "type": "reformulation"
+        },
+        {
+          "text": "podcast transcription guide 2025",
+          "type": "reformulation"
+        },
+        {
+          "text": "podcast transcription tool for beginners",
+          "type": "contextual variation"
+        },
+        {
+          "text": "podcast transcription tools for beginners",
+          "type": "contextual variation"
+        },
+        {
+          "text": "latest podcast transcription news",
+          "type": "recency"
+        }
+      ]
+    },
+    {
+      "query": "podcast transcription software",
+      "subqueries": [
+        {
+          "text": "best podcast transcription software 2025",
+          "type": "recency"
+        },
+        {
+          "text": "podcast transcription software reviews",
+          "type": "reformulation"
+        },
+        {
+          "text": "podcast transcription app reviews",
+          "type": "reformulation"
+        },
+        {
+          "text": "automatic podcast transcription tools",
+          "type": "reformulation"
+        },
+        {
+          "text": "why podcasters need transcripts",
+          "type": "implicit need"
+        },
+        {
+          "text": "transcription accuracy with accents",
+          "type": "implicit need"
+        },
+        {
+          "text": "descript alternatives for podcasters",
+          "type": "comparison"
+        },
+        {
+          "text": "otter or rev for interviews",
+          "type": "comparison"
+        },
+        {
+          "text": "podcast transcription for youtube captions",
+          "type": "contextual variation"
+        },
+        {
+          "text": "podcast transcription for show notes",
+          "type": "contextual variation"
+        },
+        {
+          "text": "turn transcript into blog post",
+          "type": "next step"
+        },
+        {
+          "text": "podcast transcription vs captioning",
+          "type": "disambiguation"
+        }
+      ]
+    }
+  ]
+}

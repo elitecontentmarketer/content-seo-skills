@@ -14,7 +14,7 @@ they'd they'll they're they've this those through to too under until up very was
 were weren't what what's when when's where where's which while who who's whom why why's will with won't would
 wouldn't you you'd you'll you're you've your yours yourself yourselves""".split())
 
-WORD_RE = re.compile(r"[a-z0-9]+(?:['’][a-z]+)?(?:-[a-z0-9]+)*", re.I)
+WORD_RE = re.compile(r"[^\W_]+(?:['’][^\W_]+)?(?:-[^\W_]+)*")
 
 
 def words(text: str) -> list:

@@ -1,0 +1,6 @@
+query,page,clicks,impressions,ctr,position
+acme mail,https://acme.com/,120,900,0.13,1.2
+email warm up schedule,https://acme.com/,0,400,0,48
+dkim selector lookup,https://acme.com/,0,300,0,55
+bounce rate benchmark,https://acme.com/,0,250,0,61
+cold email subject lines,https://acme.com/,0,200,0,72

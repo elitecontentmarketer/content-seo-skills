@@ -1,0 +1,27 @@
+{
+ "version": "0.1.synthetic",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "tasks_count": 1,
+ "tasks": [
+  {
+   "id": "synthetic-task-id",
+   "status_code": 40501,
+   "status_message": "Invalid Field: 'keyword'.",
+   "cost": 0.004,
+   "data": {
+    "api": "serp",
+    "function": "live",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "how to repurpose a webinar into blog posts",
+    "location_code": 2840,
+    "language_code": "en",
+    "device": "desktop",
+    "depth": 20,
+    "load_async_ai_overview": true
+   },
+   "result": null
+  }
+ ]
+}

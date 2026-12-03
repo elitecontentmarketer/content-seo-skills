@@ -13,6 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SAFETY = (ROOT / "docs" / "safety_block.md").read_text().strip()
+try:
+    STDLIB = set(sys.stdlib_module_names)
+except AttributeError:  # Python 3.9
+    import pkgutil
+    STDLIB = {m.name for m in pkgutil.iter_modules()
+              if "site-packages" not in str(getattr(m.module_finder, "path", ""))} | set(sys.builtin_module_names)
 SECRET_RE = re.compile(r"(AIza[0-9A-Za-z_\-]{30,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY)")
 PRIVATE_RE = re.compile(r"(elitecontentmarketer\.com/wp-|origin\.elitecontentmarketer|/Users/[a-z]+/)", re.I)
 
@@ -93,7 +99,7 @@ def check_skill(d: Path) -> list:
         for py in scripts.glob("*.py"):
             src = py.read_text()
             imports = set(re.findall(r"^\s*(?:from|import)\s+([a-zA-Z_][\w]*)", src, re.M))
-            third = imports - set(sys.stdlib_module_names) - {"seokit", "__future__"} - {p.stem for p in scripts.glob("*.py")}
+            third = imports - STDLIB - {"seokit", "__future__"} - {p.stem for p in scripts.glob("*.py")}
             if third:
                 errs.append(f"{d.name}: {py.name} imports non-standard modules {sorted(third)}")
             r = subprocess.run([sys.executable, str(py), "--help"], capture_output=True, text=True, timeout=30)

@@ -1,0 +1,10 @@
+# Allow-list: block unnamed crawlers, allow the search engines and AI search bots by name.
+User-agent: *
+Disallow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /

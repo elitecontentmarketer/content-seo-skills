@@ -1,0 +1,6 @@
+# Example Co
+
+> What we do.
+
+- [Guide](https://example.com/guide/): the guide
+- [Pricing](https://example.com/pricing/): plans

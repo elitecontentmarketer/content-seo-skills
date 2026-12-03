@@ -1,0 +1,3 @@
+url,verdict,google_canonical,coverage_state,robots_state,last_crawl
+https://example.com/blog/analytics-guide/,PASS,https://example.com/blog/analytics-guide/,Submitted and indexed,ALLOWED,2026-11-30
+https://example.com/blog/b/,NEUTRAL,https://example.com/blog/a/,"Crawled - currently not indexed",ALLOWED,2026-11-02

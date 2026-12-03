@@ -1,0 +1,2 @@
+Example Co docs
+- [Guide](https://example.com/guide/)
