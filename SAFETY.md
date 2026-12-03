@@ -36,7 +36,12 @@ sent to Elite Content Marketer or to the pack's authors.
 ## 4. Keys stay on your machine
 
 API keys go in a local `.env` file that is listed in `.gitignore`. Scripts read them from the
-environment. They are never written into reports, logs, or committed files.
+environment. They are never written into reports, logs, or committed files, and never copied into
+other files.
+
+Some services hand you a credential file instead of a key (a Google OAuth client or service-account
+JSON). Keep that file outside any git repository (for example in `~/.config/<service>/`) and put
+only its path in `.env`. Sign-in tokens that a tool saves in its own config folder stay there.
 
 ## 5. Every skill works with no connections
 

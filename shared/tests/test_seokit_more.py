@@ -116,3 +116,70 @@ class TextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CodexRound1(unittest.TestCase):
+    def H(self, s):
+        return parse_html(s, "https://e.test/")
+
+    def test_robots_encoding_and_groups(self):
+        R = Robots
+        self.assertTrue(R("User-agent: *\nDisallow: /a%2Ab").can_fetch("x", "https://e.test/axxb"))
+        self.assertFalse(R("User-agent: *\nDisallow: /?q=a").can_fetch("x", "https://e.test/?q=%61"))
+        self.assertFalse(R("User-agent: x\nUnknown: z\nUser-agent: y\nDisallow: /").can_fetch("x", "https://e.test/"))
+        self.assertTrue(R("User-agent: *\nAllow: /é*\nDisallow: /*ab").can_fetch("x", "https://e.test/éab"))
+        self.assertTrue(R("User-agent: *\nDisallow: /a%24").can_fetch("x", "https://e.test/a"))
+
+    def test_html_repairs(self):
+        self.assertIn("Main content here", self.H("<head><title>T</title><body><h1>Main</h1><p>Main content here</p>").text)
+        self.assertIn("Main content here", self.H('<p class="nav">Menu<p>Main content here').text)
+        self.assertEqual(self.H("<ul><li>One<li>Two</ul>").paragraphs, ["One", "Two"])
+        self.assertEqual([t for _, t in self.H("<h2>First<h2>Second</h2>").headings], ["First", "Second"])
+        self.assertIn("Main content here", self.H("<p>before</p><wbr hidden><p>Main content here</p>").text)
+        self.assertIn("Main content here", self.H('<p>Before</p><a href="http://[">bad</a><p>Main content here</p>').text)
+        self.assertIn("Article introduction here", self.H("<article><header><p>Article introduction here</p></header><p>Body</p></article>").text)
+        self.assertEqual(self.H("<h2>C#</h2>").headings, [(2, "C#")])
+        self.assertEqual(self.H('<h2>Setup<a class="anchor" href="#s">#</a></h2>').headings, [(2, "Setup")])
+        self.assertEqual(self.H("<table><tr><td>a<td>b<tr><td>c</table>").paragraphs, ["a", "b", "c"])
+
+    def test_charset(self):
+        from seokit.fetch import Response
+        r = Response(url="u", requested="u", status=200, headers={"content-type": "text/html; Charset=windows-1252"}, body=b"<p>caf\xe9</p>")
+        self.assertIn("café", r.text())
+        r = Response(url="u", requested="u", status=200, headers={}, body=b'<meta charset = "windows-1252"><p>caf\xe9</p>')
+        self.assertIn("café", r.text())
+
+    def test_numbers(self):
+        from seokit.gsc import _num
+        self.assertAlmostEqual(_num("0,125%", "ctr"), 0.00125)
+        self.assertAlmostEqual(_num("1.234,56", "impressions"), 1234.56)
+        self.assertEqual(_num("1.234", "impressions"), 1234)
+        self.assertAlmostEqual(_num("3.25", "position"), 3.25)
+        with self.assertRaises(GscError):
+            _num("inf", "clicks")
+
+    def test_gsc_shapes(self):
+        self.assertEqual(len(read_rows('[{"query":"a","clicks":1},{"clicks":2}]', need=("query",))), 1)
+        with self.assertRaises(GscError):
+            read_rows('{"dimensions":1,"rows":[{"keys":["cats"]}]}')
+        with self.assertRaises(GscError):
+            read_rows('[{"keys":["cats","2026-01-01","https://e.test/"],"clicks":2}]')
+        rows = read_rows('[{"keys":["cats","2026-01-01","https://e.test/"],"clicks":2}]', dimensions=["query", "date", "page"])
+        self.assertEqual((rows[0]["query"], rows[0]["date"], rows[0]["page"]), ("cats", "2026-01-01", "https://e.test/"))
+
+
+class RedirectSafety(unittest.TestCase):
+    def test_file_redirect_refused(self):
+        import http.server, socketserver, threading
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(302); self.send_header("Location", "file:///etc/hosts"); self.end_headers()
+            def log_message(self, *a):
+                pass
+        srv = socketserver.TCPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            with self.assertRaises(FetchError):
+                Fetcher(delay=0).get(f"http://127.0.0.1:{srv.server_address[1]}/x", check_robots=False)
+        finally:
+            srv.shutdown(); srv.server_close()

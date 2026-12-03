@@ -113,11 +113,10 @@ folder per run (here `run/`).
    - Send each task in `run/requests.json` one at a time and save each response untouched as
      `run/raw/<n>.json`. From Bash this keeps the 40 to 70 KB responses out of the conversation:
      write the task to `run/req_<n>.json` as a one-item list. Keep the login off the command line
-     (other programs can read it from the process list): once per run, write a curl config file
-     `run/.curlrc` holding one line, `user = "LOGIN:PASSWORD"`, from the two `.env` values without
-     echoing them, and `chmod 600 run/.curlrc`. Then send each task with
-     `curl -s -K run/.curlrc -H 'Content-Type: application/json' -d @run/req_<n>.json https://api.dataforseo.com/v3/serp/google/organic/live/advanced -o run/raw/<n>.json`
-     and delete `run/.curlrc` when the last response is saved. The MCP `api_request` tool (with
+     (other programs can read it from the process list) and out of any file other than `.env`:
+     load `.env` into the shell (`set -a; . ./.env; set +a`), then pipe the login to curl's config
+     reader on stdin, since `printf` is a shell builtin and never shows in the process list:
+     `printf 'user = "%s:%s"\n' "$DATAFORSEO_LOGIN" "$DATAFORSEO_PASSWORD" | curl -s -K - -H 'Content-Type: application/json' -d @run/req_<n>.json https://api.dataforseo.com/v3/serp/google/organic/live/advanced -o run/raw/<n>.json`. The MCP `api_request` tool (with
      `noAiMode: true`) also works but puts every full response in the conversation. For SerpApi,
      follow any `page_token` immediately and save `{"initial": ..., "followup": ...}`.
    - `python3 scripts/aio_ingest.py --raw run/raw --provider dataforseo --prepared run/prepared.json --pages run/after.csv --out run/observations.json`

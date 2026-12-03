@@ -8,6 +8,7 @@ are recognised too.
 from __future__ import annotations
 
 import csv
+import math
 import re
 import io
 import json
@@ -39,25 +40,39 @@ def _canon(header: str) -> str | None:
     return None
 
 
+INTEGER_COLS = {"clicks", "impressions"}
+
+
+def _to_float(v: str, col: str) -> float:
+    s = v.rstrip("%")
+    if "," in s and "." in s:                       # both: the last one is the decimal mark
+        s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
+    elif "," in s:
+        if re.fullmatch(r"-?[1-9]\d{0,2}(,\d{3})+", s) and (col in INTEGER_COLS or not v.endswith("%")):
+            s = s.replace(",", "")                  # 1,234: thousands
+        else:
+            s = s.replace(",", ".")                 # 4,5 or 0,125: decimal comma
+    elif "." in s and col in INTEGER_COLS and re.fullmatch(r"-?[1-9]\d{0,2}(\.\d{3})+", s):
+        s = s.replace(".", "")                      # 1.234 impressions: European thousands
+    return float(s)
+
+
 def _num(v, col: str) -> float:
-    if isinstance(v, (int, float)) and not isinstance(v, bool):
+    if isinstance(v, bool):
+        raise GscError(f"Column {col} has a value that is not a number: {v!r}")
+    if isinstance(v, (int, float)):
         x = float(v)
-        if x != x or x < 0:
-            raise GscError(f"Column {col} has an impossible value: {v!r}")
-        return x / 100 if col == "ctr" and x > 1 else x
-    v = str(v or "").strip().replace("\u00a0", "").replace(" ", "")
-    if re.fullmatch(r"-?\d{1,3}(,\d{3})+(\.\d+)?%?", v):
-        v = v.replace(",", "")            # 1,234 or 1,234.5: thousands separators
-    elif re.fullmatch(r"-?\d+,\d+%?", v):
-        v = v.replace(",", ".")           # 4,5: decimal comma (European exports)
-    if not v:
-        return 0.0
-    pct = v.endswith("%")
-    try:
-        x = float(v.rstrip("%"))
-    except ValueError:
-        raise GscError(f"Column {col} has a value that is not a number: {v!r}") from None
-    if x != x or x < 0:
+        pct = False
+    else:
+        raw = str(v or "").strip().replace("\u00a0", "").replace(" ", "")
+        if not raw:
+            return 0.0
+        pct = raw.endswith("%")
+        try:
+            x = _to_float(raw, col)
+        except ValueError:
+            raise GscError(f"Column {col} has a value that is not a number: {v!r}") from None
+    if not math.isfinite(x) or x < 0:
         raise GscError(f"Column {col} has an impossible value: {v!r}")
     if col == "ctr" and (pct or x > 1):
         x = x / 100
@@ -101,7 +116,12 @@ def read_rows(path_or_text: str, need: tuple = (), dimensions=None) -> list:
     if missing:
         raise GscError("The Search Console file is missing column(s): " + ", ".join(missing)
                        + ". Export with those dimensions, or use the query+page export.")
-    return rows
+    kept = [r for r in rows if all(r.get(c) not in ("", None) for c in need)]
+    if len(kept) < len(rows):
+        print(f"Note: skipped {len(rows) - len(kept)} Search Console row(s) with no {', '.join(need)}.", file=sys.stderr)
+    if not kept:
+        raise GscError(f"No Search Console row has a {', '.join(need)} value.")
+    return kept
 
 
 def _from_csv(text: str) -> list:
@@ -142,6 +162,10 @@ def _from_json(text: str, dimensions=None) -> list:
         raise GscError(f"The Search Console JSON could not be read: {e}") from None
     if isinstance(data, dict):
         dimensions = dimensions or data.get("dimensions")
+    if dimensions is not None and (isinstance(dimensions, str) or not isinstance(dimensions, (list, tuple))
+                                   or not all(isinstance(d, str) for d in dimensions)):
+        raise GscError("The Search Console JSON 'dimensions' should be a list of names like [\"query\", \"page\"].")
+    if isinstance(data, dict):
         data = data.get("rows") or data.get("data") or []
     if not isinstance(data, list):
         raise GscError("The Search Console JSON has no list of rows.")
@@ -154,6 +178,11 @@ def _from_json(text: str, dimensions=None) -> list:
         if keys is None and "key" in item:
             keys = [item["key"]]
         if isinstance(keys, list):
+            if dimensions and len(keys) != len(dimensions):
+                raise GscError(f"A Search Console row has {len(keys)} keys but {len(dimensions)} dimensions were named.")
+            if not dimensions and len(keys) > 2:
+                raise GscError("Search Console rows have more than two keys; say which dimensions they are "
+                               "(for example query, date, page).")
             for i, v in enumerate(keys):
                 if dimensions and i < len(dimensions):
                     d = _canon(str(dimensions[i])) or str(dimensions[i])
@@ -171,10 +200,11 @@ def _from_json(text: str, dimensions=None) -> list:
     return out
 
 
-def write_rows(rows: list, path: str | None = None) -> None:
-    """Save rows (dicts) as a canonical CSV. Use after an approved MCP server returns data."""
+def write_rows(rows: list, path: str | None = None, dimensions=None) -> None:
+    """Save rows (dicts) as a canonical CSV. Use after an approved MCP server returns data; pass the
+    `dimensions` you requested (e.g. ["query", "page"]) when rows carry a `keys` list."""
     if any("keys" in r or "key" in r for r in rows):
-        rows = _from_json(json.dumps(rows))
+        rows = _from_json(json.dumps(rows), dimensions)
     cols = [c for c in ("query", "page", "clicks", "impressions", "ctr", "position", "date", "country", "device")
             if any(c in r for r in rows)]
     fh = open(path, "w", newline="", encoding="utf-8") if path else sys.stdout

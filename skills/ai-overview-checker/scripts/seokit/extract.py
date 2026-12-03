@@ -16,11 +16,19 @@ BOILER_ROLES = {"navigation", "banner", "contentinfo", "complementary", "search"
 BOILER_TOKENS = {"nav", "navbar", "menu", "main-menu", "mega-menu", "site-header", "site-footer", "footer",
                  "header", "sidebar", "breadcrumb", "breadcrumbs", "comments", "comment-list", "commentlist",
                  "comment-respond", "widget", "cookie", "cookie-banner", "share", "social-share", "related-posts"}
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
+        "param", "keygen", "basefont", "frame"}
+CLOSES_P = {"p", "div", "ul", "ol", "dl", "table", "section", "article", "aside", "header", "footer", "nav",
+            "main", "blockquote", "pre", "form", "figure", "details", "hr"} | {"h1", "h2", "h3", "h4", "h5", "h6"}
+BODY_START = BLOCKS | CONTAINERS | {"body", "a", "nav", "header", "footer", "ul", "ol", "table", "img", "form"}
+ANCHOR_CLASSES = {"headerlink", "anchor", "anchorjs-link", "heading-anchor", "header-anchor", "permalink"}
 HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 
 
-def _is_boiler(tag: str, a: dict) -> bool:
+def _is_boiler(tag: str, a: dict, inside_article: bool = False) -> bool:
     if tag in ("html", "body", "main", "article"):
+        return False
+    if inside_article and tag in ("header", "footer"):
         return False
     if a.get("role", "").lower() in BOILER_ROLES:
         return True
@@ -125,19 +133,25 @@ class _Parser(HTMLParser):
         href = (href or "").strip()
         if not href or href.startswith(("javascript:", "mailto:", "tel:", "data:", "#")):
             return ""
-        u = urllib.parse.urljoin(self.base, href)
-        return urllib.parse.urldefrag(u)[0]
+        try:
+            u = urllib.parse.urljoin(self.base, href)
+            return urllib.parse.urldefrag(u)[0]
+        except ValueError:
+            return ""
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
-        if tag in ("br", "img", "meta", "link", "input", "hr", "source"):
+        if tag in VOID:
             self._void(tag, a)
             return
+        self._implied_ends(tag)
         flags = ""
-        if tag in SKIP_TEXT or _is_hidden(a) or "headerlink" in a.get("class", ""):
+        classes = set(a.get("class", "").lower().split())
+        if tag in SKIP_TEXT or _is_hidden(a) or (tag == "a" and classes & ANCHOR_CLASSES):
             flags += "s"
             self.skip += 1
-        if tag in BOILERPLATE or _is_boiler(tag, a):
+        in_article = any(t in ("article", "main", "section") for t, _ in self.stack)
+        if (tag in BOILERPLATE and not (in_article and tag in ("header", "footer"))) or _is_boiler(tag, a, in_article):
             flags += "b"
             self.boiler += 1
         self.stack.append((tag, flags))
@@ -186,7 +200,57 @@ class _Parser(HTMLParser):
         elif tag == "br":
             self._text(" ")
 
+    def _close_to(self, tag):
+        while self.stack:
+            t, flags = self.stack.pop()
+            self._close(t, flags)
+            if t == tag:
+                break
+
+    def _implied_ends(self, tag):
+        open_tags = [t for t, _ in self.stack]
+        if "head" in open_tags and tag in BODY_START:       # <head> never closed
+            self._close_to("head")
+            open_tags = [t for t, _ in self.stack]
+        if tag in CLOSES_P and "p" in open_tags:
+            self._close_to("p")
+        elif tag == "li":
+            for t in reversed(open_tags):
+                if t in ("ul", "ol"):
+                    break
+                if t == "li":
+                    self._close_to("li")
+                    break
+        elif tag in ("dt", "dd"):
+            for t in reversed(open_tags):
+                if t == "dl":
+                    break
+                if t in ("dt", "dd"):
+                    self._close_to(t)
+                    break
+        elif tag in ("tr", "td", "th"):
+            stop = ("table",) if tag == "tr" else ("table", "tr")
+            targets = ("tr",) if tag == "tr" else ("td", "th")
+            for t in reversed(open_tags):
+                if t in targets:
+                    self._close_to(t)
+                    break
+                if t in stop:
+                    break
+        if tag in HEADINGS:
+            for t in reversed([t for t, _ in self.stack]):
+                if t in HEADINGS:
+                    self._close_to(t)
+                    break
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
     def handle_endtag(self, tag):
+        if tag in VOID:
+            return
         if tag not in [t for t, _ in self.stack]:
             return
         while self.stack:
@@ -223,7 +287,7 @@ class _Parser(HTMLParser):
                 self.page.jsonld_errors += 1
             self.jsonld_buf = None
         if tag in HEADINGS and self.heading:
-            text = _clean("".join(self.heading[1])).rstrip("¶#🔗 ").strip()
+            text = _clean("".join(self.heading[1])).rstrip("¶🔗 ").strip()
             if text:
                 if self.boiler and self.heading[0] != 1:
                     self.page.boilerplate_headings.append((self.heading[0], text))

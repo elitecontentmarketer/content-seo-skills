@@ -52,10 +52,11 @@ class Response:
     def text(self) -> str:
         charset = ""
         ct = self.headers.get("content-type", "")
-        if "charset=" in ct:
-            charset = ct.split("charset=")[-1].split(";")[0].strip().strip("\"'")
+        m = re.search(r"charset\s*=\s*[\"']?([\w\-]+)", ct, re.I)
+        if m:
+            charset = m.group(1)
         if not charset:
-            m = re.search(rb"<meta[^>]+charset=[\"']?([a-zA-Z0-9_\-]+)", self.body[:4096], re.I)
+            m = re.search(rb"<meta[^>]+charset\s*=\s*[\"']?\s*([a-zA-Z0-9_\-]+)", self.body[:4096], re.I)
             charset = m.group(1).decode("ascii", "ignore") if m else "utf-8"
         try:
             return self.body.decode(charset, errors="replace")
@@ -131,7 +132,10 @@ class Fetcher:
         self._last: dict[str, float] = {}
         self._lock = threading.Lock()
         self._ctx = ssl.create_default_context()
-        self._opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=self._ctx))
+        self._opener = urllib.request.OpenerDirector()
+        for h in (urllib.request.HTTPHandler(), urllib.request.HTTPSHandler(context=self._ctx), _NoRedirect(),
+                  urllib.request.HTTPDefaultErrorHandler(), urllib.request.HTTPErrorProcessor()):
+            self._opener.add_handler(h)   # http(s) only: no file://, ftp:// or data: handlers
 
     # robots ---------------------------------------------------------------
     def robots_for(self, url: str):
@@ -185,6 +189,8 @@ class Fetcher:
             "Accept-Encoding": "gzip, deflate",
             "Accept-Language": "en",
         })
+        if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+            raise FetchError(f"Not a web address: {url}")
         start = time.monotonic()
         try:
             with self._opener.open(req, timeout=self.timeout) as resp:
@@ -240,7 +246,10 @@ class Fetcher:
         for _ in range(self.max_redirects + 1):
             r = self._raw(current)
             if r.status in (301, 302, 303, 307, 308) and "location" in r.headers:
-                nxt = urllib.parse.urljoin(current, r.headers["location"])
+                try:
+                    nxt = normalize_url(urllib.parse.urljoin(current, r.headers["location"]))
+                except (FetchError, ValueError):
+                    raise FetchError(f"{current} redirects to an address that is not a web page.") from None
                 chain.append((current, r.status))
                 if nxt == current or nxt in [c for c, _ in chain]:
                     raise FetchError(f"Redirect loop at {current}")
