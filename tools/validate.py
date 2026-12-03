@@ -118,7 +118,7 @@ def main() -> int:
             json.loads((ROOT / f).read_text())
         except Exception as e:
             errs.append(f"{f}: {e}")
-    r = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_shared.py"), "--check"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_shared.py"), "--check", *want], capture_output=True, text=True)
     if r.returncode:
         errs.append(r.stderr.strip())
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "shared/tests", "-t", "."],

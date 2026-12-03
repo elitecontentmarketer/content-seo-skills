@@ -3,6 +3,7 @@
 
     python3 tools/sync_shared.py          # copy
     python3 tools/sync_shared.py --check  # exit 1 if any copy has drifted
+    python3 tools/sync_shared.py slug ... # only these skills
 """
 import filecmp
 import shutil
@@ -19,8 +20,11 @@ def files(d: Path):
 
 def main() -> int:
     check = "--check" in sys.argv
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
     drift = []
     for skill in sorted((ROOT / "skills").iterdir()):
+        if only and skill.name not in only:
+            continue
         scripts = skill / "scripts"
         if not scripts.is_dir():
             continue
